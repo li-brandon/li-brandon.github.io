@@ -1,17 +1,24 @@
 # li-brandon.github.io
 
-Brandon Li's personal site: one static page, with no JavaScript, no build step and no dependencies.
+Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
-The page has a photo and a short introduction, then work experience and projects. Each entry has a logo or an icon.
+## Pages
 
-## Files
+| Page | File | What it holds |
+| --- | --- | --- |
+| Home | `index.html` | Photo, introduction, work experience and projects |
+| Pokémon | `pokemon/index.html` | A binder of cards, read from `pokemon/cards.json` |
+
+Shared files:
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | All the content |
-| `style.css` | Styles, with light and dark colors at the top |
-| `images/` | The photo, the company logos and the project icons |
-| `og.png` | The preview image shown when someone shares the link |
+| `style.css` | Styles for every page, with the light and dark colors at the top |
+| `site.js` | The light and dark button in the header |
+| `home.js`, `typing.js` | The sentence on the home page that types itself |
+| `pokemon/binder.js`, `pokemon/binder.css` | The binder and the opened card |
+| `images/` | The photo of Brandon, logos and icons |
+| `og.png` | The preview image shown when someone shares a link |
 
 ## Run it locally
 
@@ -19,14 +26,50 @@ The page has a photo and a short introduction, then work experience and projects
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000.
+Open http://localhost:8000. Start the server in this folder, because every link on the site starts from the root (`/style.css`).
+
+## Run the tests
+
+This needs Node.js 22.7 or later.
+
+```sh
+node --test
+```
+
+The tests check that every page has the same header, that every link and picture points at a file, that every card has its details, and that no photo holds a GPS location.
 
 ## Deploy
 
 GitHub Pages serves the root of `main`. A push to `main` publishes the site.
 
-## Add an entry
+## Add content
 
-Copy an `<li>` in `index.html` and change its text. Put its logo in `images/` as a square SVG, or as a PNG at least 144 pixels wide. The page shows it at 48 pixels with rounded corners.
+### Photos
+
+Export photos as JPEG, about 1600 pixels on the long side, **without location details**. In the Photos app on a Mac, choose File, Export, and untick "Location Information". `node --test` fails if a JPEG still holds a GPS location.
+
+### A Pokémon card
+
+Look up the card's ID by name, then add it:
+
+```sh
+node scripts/add-card.mjs spinarak
+node scripts/add-card.mjs me06-058
+```
+
+This adds the card to the end of `pokemon/cards.json`, with its set, number, rarity, artist and pictures from [TCGdex](https://tcgdex.dev). The binder shows the cards in the file's order, nine to a page.
+
+You can also edit `pokemon/cards.json` by hand:
+
+- Add `"note"` to a card to show a line of your own when the card is open.
+- Set `"image"` yourself when TCGdex has no picture of a card. It can be a file in this repository, such as `/pokemon/my-card.jpg`.
+
+## Update the typing record
+
+Change `175` in two places: the `#status` text in `index.html` and the `BEST` constant in `home.js`.
+
+## Credits
 
 The Fidelity and Fidelity Labs logos are trademarks of FMR LLC. They are here only to name Brandon's employers.
+
+The Pokémon page is unofficial and not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Card pictures load from TCGdex and the [Pokémon TCG API](https://pokemontcg.io).

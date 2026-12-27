@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokémon cards, by Brandon Li</title>
+<meta name="description" content="Brandon Li's favorite Pokémon cards, in a binder you can page through.">
+<link rel="canonical" href="https://li-brandon.github.io/pokemon/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://li-brandon.github.io/pokemon/">
+<meta property="og:title" content="Pokémon cards, by Brandon Li">
+<meta property="og:description" content="Brandon Li's favorite Pokémon cards, in a binder you can page through.">
+<meta property="og:image" content="https://li-brandon.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/images/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/pokemon/binder.css">
+<script src="/site.js"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="/">Brandon Li</a>
+  <nav aria-label="Site">
+    <a href="/pokemon/" aria-current="page">Pokémon</a>
+  </nav>
+  <button id="theme" type="button" hidden aria-label="Switch between light and dark mode" title="Light or dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<main>
+  <div>
+    <h1>Pokémon</h1>
+    <p class="quiet">My favorite cards, kept in a binder. Turn the pages, and select a card for a closer look.</p>
+  </div>
+
+  <!-- The cards are in cards.json. Add one with: node scripts/add-card.mjs <card ID> -->
+  <div id="binder" class="binder bleed"></div>
+  <noscript><p>The binder needs JavaScript to open.</p></noscript>
+
+  <p class="quiet small">Unofficial and not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Card details and pictures are from <a href="https://tcgdex.dev">TCGdex</a> and the <a href="https://pokemontcg.io">Pokémon TCG API</a>.</p>
+</main>
+
+<script type="module" src="/pokemon/binder.js"></script>
+</body>
+</html>

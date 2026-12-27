@@ -1,0 +1,374 @@
+/* The binder */
+
+.binder {
+  container-type: inline-size;
+  --sheet: color-mix(in srgb, var(--text) 3%, var(--bg));
+  --pocket: color-mix(in srgb, var(--text) 8%, var(--bg));
+  --corners: 4.6% / 3.3%;
+  --round: 0.9rem;
+}
+
+/* --u is one hundredth of a page's width, so pockets and gaps keep their proportions at any size. */
+.book {
+  --u: 1cqw;
+  position: relative;
+  perspective: 130rem;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.binder[data-pages="2"] .book {
+  --u: 0.5cqw;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(3 * var(--u));
+  padding: calc(5 * var(--u));
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  background: var(--sheet);
+}
+
+/* Holds the book open at the height of one page. Everything else is laid over it. */
+.sizer {
+  visibility: hidden;
+}
+
+.book > .page:not(.sizer),
+.leaf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.leaf {
+  z-index: var(--resting);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+.leaf > .page {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* One page at a time: the page swings away to show the next one. */
+.binder[data-pages="1"] .leaf {
+  transition: transform 0.55s var(--move), opacity 0.55s ease, visibility 0s;
+}
+
+.binder[data-pages="1"] .leaf.turned {
+  visibility: hidden;
+  opacity: 0;
+  transform: rotateY(-100deg);
+  transition-delay: 0s, 0s, 0.55s;
+}
+
+/* Two pages: each sheet turns over the spine, and changes its place in the stack half way across. */
+.binder[data-pages="2"] :is(.sizer, .book > .page, .leaf) {
+  width: 50%;
+}
+
+.binder[data-pages="2"] :is(.book > .page.right, .leaf) {
+  left: 50%;
+}
+
+.binder[data-pages="2"] .leaf {
+  transition: transform 0.8s cubic-bezier(0.45, 0, 0.55, 1), z-index 0s 0.4s;
+}
+
+.binder[data-pages="2"] .leaf.turned {
+  z-index: var(--turned);
+  transform: rotateY(-180deg);
+}
+
+.binder[data-pages="2"] .leaf > .page + .page {
+  transform: rotateY(180deg);
+}
+
+/* Left-hand pages, then right-hand pages. Both shade a little toward the spine. */
+.binder[data-pages="2"] :is(.book > .page:not(.right), .leaf > .page + .page) {
+  border-radius: var(--round) 0 0 var(--round);
+  background-image: linear-gradient(to left, rgb(0 0 0 / 0.07), transparent 9%);
+}
+
+.binder[data-pages="2"] :is(.book > .page.right, .leaf > .page:first-child) {
+  border-left-color: transparent;
+  border-radius: 0 var(--round) var(--round) 0;
+  background-image: linear-gradient(to right, rgb(0 0 0 / 0.07), transparent 9%);
+}
+
+.pocket {
+  position: relative;
+  display: block;
+  border-radius: var(--corners);
+  background: var(--pocket);
+  aspect-ratio: 63 / 88;
+}
+
+.pocket > *,
+.tilt > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+button.pocket {
+  transition: translate 0.25s var(--move), box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  button.pocket:hover {
+    box-shadow: 0 0.5rem 1.1rem rgb(0 0 0 / 0.22);
+    translate: 0 -3%;
+  }
+}
+
+.no-scan {
+  display: grid;
+  place-content: center;
+  gap: 0.3em;
+  padding: 8%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: clamp(0.5625rem, 2.6 * var(--u), 0.8125rem);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+/* A card, opened */
+
+.viewer {
+  --about: 13rem;
+  --w: min(100vw - 3rem, 26rem, (100dvh - var(--about) - 3rem) * 63 / 88);
+  --h: calc(var(--w) * 88 / 63);
+  --left: calc((100vw - var(--w)) / 2);
+  --top: calc((100dvh - var(--h) - var(--about) - 1.25rem) / 2);
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: #fff;
+}
+
+/* A note needs more room under the card. */
+.viewer:has(.note:not([hidden])) {
+  --about: 18rem;
+}
+
+.viewer::backdrop {
+  background: none;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background: var(--veil);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.fly {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: var(--w);
+  aspect-ratio: 63 / 88;
+  perspective: 1100px;
+  transform-origin: 0 0;
+  transition: transform 0.46s var(--move);
+  touch-action: none;
+}
+
+.tilt {
+  position: absolute;
+  inset: 0;
+  border-radius: 4.6% / 3.3%;
+  will-change: transform;
+}
+
+.tilt > * {
+  pointer-events: none;
+}
+
+.tilt > :first-child {
+  box-shadow: 0 30px 70px #0007;
+}
+
+.tilt .no-scan {
+  font-size: 1.125rem;
+}
+
+.tilt > i {
+  --rainbow: #ff3d6e, #ffb52e, #f4ff4d, #3dff8f, #2ee6ff, #4a63ff, #d63dff, #ff3d6e;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.glare {
+  mix-blend-mode: soft-light;
+}
+
+.foil {
+  background: linear-gradient(115deg, var(--rainbow));
+  background-size: 300% 300%;
+  mix-blend-mode: color-dodge;
+}
+
+.edge {
+  padding: 2.4%;
+  background: linear-gradient(115deg, var(--rainbow), var(--rainbow));
+  background-size: 260% 260%;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.about {
+  position: absolute;
+  top: calc(var(--top) + var(--h) + 1.25rem);
+  right: 1.5rem;
+  left: 1.5rem;
+  display: grid;
+  gap: 0.6rem;
+  justify-items: center;
+  opacity: 0;
+  transition: opacity 0.2s ease, translate 0.25s var(--move);
+  translate: 0 0.5rem;
+}
+
+.about h2 {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.about dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.1rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.about dt {
+  color: rgb(255 255 255 / 0.6);
+}
+
+.about .note {
+  display: -webkit-box;
+  max-width: 24rem;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  text-align: center;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+.about .pill {
+  margin-top: 0.4rem;
+}
+
+.about .logo {
+  display: none;
+  width: auto;
+  max-width: 11rem;
+  height: 3rem;
+  object-fit: contain;
+  object-position: left;
+}
+
+.viewer[data-open] :is(.veil, .glare) {
+  opacity: 1;
+}
+
+.viewer[data-open] .foil {
+  opacity: 0.2;
+}
+
+.viewer[data-open] .edge {
+  opacity: 0.85;
+}
+
+.viewer[data-open] .about {
+  opacity: 1;
+  transition-delay: 0.18s;
+  translate: none;
+}
+
+/* On a wide screen, the details sit beside the card, and the set's logo joins them. */
+@media (min-width: 36rem) and (min-aspect-ratio: 5 / 4) {
+  .viewer,
+  .viewer:has(.note:not([hidden])) {
+    --side: clamp(11rem, 100vw - var(--w) - 6.5rem, 19rem);
+    --w: min(26rem, (100dvh - 5rem) * 63 / 88);
+    --left: calc((100vw - var(--w) - var(--side) - 3.5rem) / 2);
+    --top: calc((100dvh - var(--h)) / 2);
+  }
+
+  .about {
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: calc(var(--left) + var(--w) + 3.5rem);
+    width: var(--side);
+    align-content: center;
+    justify-items: start;
+  }
+
+  .about .logo:not([hidden]) {
+    display: block;
+  }
+
+  .about .note {
+    display: block;
+    text-align: left;
+  }
+
+  .about .pill {
+    margin-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .binder .leaf,
+  .fly,
+  button.pocket {
+    transition: none !important;
+  }
+
+  .about {
+    translate: none;
+  }
+}

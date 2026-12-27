@@ -4,19 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brandon Li, software engineer</title>
-<meta name="description" content="Brandon Li is a software engineer at Fidelity Labs in Fort Worth, Texas. See his work experience and projects.">
+<meta name="description" content="Brandon Li is a software engineer at Fidelity Labs in Fort Worth, Texas. See his work, projects and Pokémon cards.">
 <link rel="canonical" href="https://li-brandon.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://li-brandon.github.io/">
 <meta property="og:title" content="Brandon Li, software engineer">
-<meta property="og:description" content="Software engineer at Fidelity Labs in Fort Worth, Texas.">
+<meta property="og:description" content="Brandon Li is a software engineer at Fidelity Labs in Fort Worth, Texas. See his work, projects and Pokémon cards.">
 <meta property="og:image" content="https://li-brandon.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231c1c1e'/><text x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-size='15' font-weight='700' fill='white'>BL</text></svg>">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/images/icon.svg">
+<link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,27 +28,44 @@
   "sameAs": ["https://github.com/li-brandon", "https://www.linkedin.com/in/bli0706/", "https://x.com/bli0706"]
 }
 </script>
+<script src="/site.js"></script>
 </head>
 <body>
+<header class="site">
+  <a class="brand" href="/">Brandon Li</a>
+  <nav aria-label="Site">
+    <a href="/pokemon/">Pokémon</a>
+  </nav>
+  <button id="theme" type="button" hidden aria-label="Switch between light and dark mode" title="Light or dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+  </button>
+</header>
+
 <main>
-  <header>
-    <img class="photo" src="images/brandon-li.jpg" width="400" height="400" alt="Brandon Li">
+  <div class="intro">
+    <img class="photo-of-me" src="/images/brandon-li.jpg" width="400" height="400" alt="Brandon Li">
     <h1>Brandon Li</h1>
     <p class="quiet">Software engineer in Fort Worth, Texas</p>
-    <p class="blurb">I build software for finance. At Fidelity Labs I work on a cloud platform for stock transfer, and in my own time I make Mac apps. I studied finance and computer science at Washington University in St. Louis, and I live with two cats, Big Mac and Monstruo.</p>
-    <nav aria-label="Contact">
+    <p class="blurb" id="sentence">I'm a software engineer at Fidelity Labs, where I build a cloud platform for stock transfer.</p>
+    <p class="blurb">In my own time I make Mac apps and <a href="/pokemon/">collect Pokémon cards</a>. I studied finance and computer science at Washington University in St. Louis, and I live with two cats, Big Mac and Monstruo.</p>
+    <p class="quiet">
+      <span id="status" role="status">I type up to 175 words per minute.</span>
+      <button id="start" type="button" hidden>Try to beat it</button>
+    </p>
+    <input id="entry" type="text" tabindex="-1" hidden autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the sentence">
+    <nav class="links" aria-label="Contact">
       <a href="mailto:li.brandon@outlook.com">Email</a>
       <a href="https://github.com/li-brandon">GitHub</a>
       <a href="https://www.linkedin.com/in/bli0706/">LinkedIn</a>
       <a href="https://x.com/bli0706">X</a>
     </nav>
-  </header>
+  </div>
 
   <section aria-labelledby="experience">
     <h2 id="experience">Experience</h2>
-    <ul>
+    <ul class="entries">
       <li>
-        <img src="images/fidelity-labs.svg" width="48" height="48" alt="">
+        <img src="/images/fidelity-labs.svg" width="48" height="48" alt="">
         <div>
           <h3>Fidelity Labs</h3>
           <p class="quiet">Full stack engineer, 2026 to now</p>
@@ -58,7 +73,7 @@
         </div>
       </li>
       <li>
-        <img src="images/fidelity.svg" width="48" height="48" alt="">
+        <img src="/images/fidelity.svg" width="48" height="48" alt="">
         <div>
           <h3>Fidelity Investments</h3>
           <p class="quiet">Software engineer, 2023 to 2026</p>
@@ -70,23 +85,23 @@
 
   <section aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
-    <ul>
+    <ul class="entries">
       <li>
-        <img src="images/block.svg" width="48" height="48" alt="">
+        <img src="/images/block.svg" width="48" height="48" alt="">
         <div>
           <h3><a href="https://github.com/li-brandon/block">Block</a></h3>
           <p>A Mac menu bar app that blocks the sites you list, only in the browsers you pick.</p>
         </div>
       </li>
       <li>
-        <img src="images/ryuuji.png" width="48" height="48" alt="">
+        <img src="/images/ryuuji.png" width="48" height="48" alt="">
         <div>
           <h3><a href="https://github.com/li-brandon/ryuuji">Ryuuji</a></h3>
           <p>A native Mac app for tracking the shows, movies and anime you've watched or want to watch.</p>
         </div>
       </li>
       <li>
-        <img src="images/spotkit.svg" width="48" height="48" alt="">
+        <img src="/images/spotkit.svg" width="48" height="48" alt="">
         <div>
           <h3><a href="https://spotkit.vercel.app/">SpotKit</a></h3>
           <p>A Spotify toolkit. Connect your account to explore your profile and find playlist covers.</p>
@@ -95,5 +110,7 @@
     </ul>
   </section>
 </main>
+
+<script type="module" src="/home.js"></script>
 </body>
 </html>
