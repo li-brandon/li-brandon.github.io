@@ -47,16 +47,21 @@ body {
 @supports (-webkit-touch-callout: none) {
   body:has(.lightbox[open], .viewer[data-open]) {
     background: rgb(12 12 13);
-    transition: background 0.25s ease;
   }
 
   body:has(.lightbox[open], .viewer[data-open]) > :not(dialog) {
     opacity: 0;
-    transition: opacity 0.25s ease;
   }
 
   body > .lightbox {
     background: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    body:has(.lightbox[open], .viewer[data-open]),
+    body:has(.lightbox[open], .viewer[data-open]) > :not(dialog) {
+      transition: background 0.25s ease, opacity 0.25s ease;
+    }
   }
 }
 
