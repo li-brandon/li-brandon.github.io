@@ -1,18 +1,17 @@
 # li-brandon.github.io
 
-Brandon Li's personal site: one static page, with no build step and no dependencies.
+Brandon Li's personal site: one static page, with no JavaScript, no build step and no dependencies.
 
-The headline types itself at 175 words per minute, Brandon's best on a 15-second [Monkeytype](https://monkeytype.com/profile/li-brandon) test. Visitors can type the same sentence and compare.
+The page has a photo and a short introduction, then work experience and projects. Each entry has a logo or an icon.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | All the content, and the script that runs the headline |
+| `index.html` | All the content |
 | `style.css` | Styles, with light and dark colors at the top |
-| `typing.js` | Typing speed and matching functions |
-| `typing.test.js` | Tests for `typing.js` |
-| `familjen-grotesk.woff2` | The typeface, [Familjen Grotesk](https://github.com/Familjen/Familjen-Grotesk), under the SIL Open Font License |
+| `images/` | The photo, the company logos and the project icons |
+| `og.png` | The preview image shown when someone shares the link |
 
 ## Run it locally
 
@@ -20,20 +19,14 @@ The headline types itself at 175 words per minute, Brandon's best on a 15-second
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. Opening `index.html` as a file does not work, because browsers block module scripts there.
-
-## Run the tests
-
-This needs Node.js 22.7 or later.
-
-```sh
-node --test
-```
+Open http://localhost:8000.
 
 ## Deploy
 
 GitHub Pages serves the root of `main`. A push to `main` publishes the site.
 
-## Update the typing record
+## Add an entry
 
-Change `175` in two places in `index.html`: the `#status` text and the `BEST` constant.
+Copy an `<li>` in `index.html` and change its text. Put its logo in `images/` as a square SVG, or as a PNG at least 144 pixels wide. The page shows it at 48 pixels with rounded corners.
+
+The Fidelity and Fidelity Labs logos are trademarks of FMR LLC. They are here only to name Brandon's employers.

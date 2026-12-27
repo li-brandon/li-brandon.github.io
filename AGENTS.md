@@ -2,8 +2,8 @@
 
 This is a static personal site that GitHub Pages serves from the root of `main`. Read `README.md` for the files and commands.
 
-- Keep it plain HTML, CSS and JavaScript. Do not add a framework, a build step or a dependency.
-- Every push to `main` goes live. Run `node --test` and check the page in a browser first, in light and dark.
-- The page must work without JavaScript and with reduced motion. Both show the full headline.
-- The palette is one ink on one background. Take new shades from `--ink` with `color-mix`.
+- Keep it plain HTML and CSS. Do not add a framework, a build step or a dependency.
+- Every push to `main` goes live. Check the page in a browser first, in light and dark and at phone width.
+- The page needs no JavaScript. Keep it that way unless a feature cannot work without it.
+- The text and background are neutral. Take new shades from `--text` and `--bg` with `color-mix`. Only logos and icons carry color.
 - Link only to pages that a signed-out visitor can open.

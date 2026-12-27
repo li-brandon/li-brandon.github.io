@@ -4,19 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brandon Li, software engineer</title>
-<meta name="description" content="Brandon Li is a software engineer at Fidelity Labs, moving stock transfer to the cloud.">
+<meta name="description" content="Brandon Li is a software engineer at Fidelity Labs in Fort Worth, Texas. See his work experience and projects.">
 <link rel="canonical" href="https://li-brandon.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://li-brandon.github.io/">
 <meta property="og:title" content="Brandon Li, software engineer">
-<meta property="og:description" content="Brandon Li is a software engineer at Fidelity Labs, moving stock transfer to the cloud.">
+<meta property="og:description" content="Software engineer at Fidelity Labs in Fort Worth, Texas.">
 <meta property="og:image" content="https://li-brandon.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1250" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231a2ed1'/><rect x='14' y='7' width='4' height='18' fill='white'/></svg>">
-<link rel="preload" href="familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231c1c1e'/><text x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-size='15' font-weight='700' fill='white'>BL</text></svg>">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {
@@ -24,7 +23,7 @@
   "@type": "Person",
   "name": "Brandon Li",
   "url": "https://li-brandon.github.io/",
-  "image": "https://li-brandon.github.io/brandon-li.jpg",
+  "image": "https://li-brandon.github.io/images/brandon-li.jpg",
   "jobTitle": "Software Engineer",
   "worksFor": { "@type": "Organization", "name": "Fidelity Labs" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "Washington University in St. Louis" },
@@ -33,155 +32,68 @@
 </script>
 </head>
 <body>
-<header>
-  <h1>Brandon Li is a software engineer at Fidelity Labs, moving stock transfer to the cloud.</h1>
-  <div class="hero-foot">
-    <p class="challenge">
-      <span id="status" role="status">My best is 175 words per minute.</span>
-      <button id="start" type="button" hidden>Try to beat it</button>
-    </p>
+<main>
+  <header>
+    <img class="photo" src="images/brandon-li.jpg" width="400" height="400" alt="Brandon Li">
+    <h1>Brandon Li</h1>
+    <p class="quiet">Software engineer in Fort Worth, Texas</p>
+    <p class="blurb">I build software for finance. At Fidelity Labs I work on a cloud platform for stock transfer, and in my own time I make Mac apps. I studied finance and computer science at Washington University in St. Louis, and I live with two cats, Big Mac and Monstruo.</p>
     <nav aria-label="Contact">
       <a href="mailto:li.brandon@outlook.com">Email</a>
       <a href="https://github.com/li-brandon">GitHub</a>
       <a href="https://www.linkedin.com/in/bli0706/">LinkedIn</a>
       <a href="https://x.com/bli0706">X</a>
     </nav>
-  </div>
-  <input id="entry" type="text" tabindex="-1" hidden autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the sentence">
-</header>
+  </header>
 
-<main>
-  <section>
-    <h2>Work</h2>
-    <div class="entries">
-      <article>
-        <h3>Fidelity Labs</h3>
-        <p class="when">Full stack engineer, 2026 to now</p>
-        <p>I build <a href="https://fidelitystocktransfer.com/">Fidelity Stock Transfer</a>, a cloud-based transfer agent platform integrated with Fidelity's other financial products.</p>
-      </article>
-      <article>
-        <h3>Fidelity Investments</h3>
-        <p class="when">Software engineer, 2023 to 2026</p>
-        <p>I worked on OPEX, an automated trading system driven by AI models. I built its event-driven Kafka pipeline for evaluating orders in real time, and the engine that assigns configurations across more than 16 trading styles.</p>
-      </article>
-    </div>
+  <section aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    <ul>
+      <li>
+        <img src="images/fidelity-labs.svg" width="48" height="48" alt="">
+        <div>
+          <h3>Fidelity Labs</h3>
+          <p class="quiet">Full stack engineer, 2026 to now</p>
+          <p>I build <a href="https://fidelitystocktransfer.com/">Fidelity Stock Transfer</a>, a cloud-based transfer agent platform that connects to Fidelity's other financial products.</p>
+        </div>
+      </li>
+      <li>
+        <img src="images/fidelity.svg" width="48" height="48" alt="">
+        <div>
+          <h3>Fidelity Investments</h3>
+          <p class="quiet">Software engineer, 2023 to 2026</p>
+          <p>I worked on OPEX, an automated trading system driven by AI models. I built its Kafka pipeline for evaluating orders in real time, and the engine that assigns configurations across more than 16 trading styles.</p>
+        </div>
+      </li>
+    </ul>
   </section>
 
-  <section>
-    <h2>Projects</h2>
-    <div class="entries">
-      <article>
-        <h3><a href="https://github.com/li-brandon/block">Block</a></h3>
-        <p>A Mac menu bar app that blocks the sites you list, only in the browsers you pick.</p>
-      </article>
-      <article>
-        <h3><a href="https://github.com/li-brandon/ryuuji">Ryuuji</a></h3>
-        <p>A native Mac app for tracking the shows, movies and anime you've watched or want to.</p>
-      </article>
-      <article>
-        <h3><a href="https://spotkit.vercel.app/">SpotKit</a></h3>
-        <p>A Spotify toolkit. Connect your account to explore your profile and find playlist covers.</p>
-      </article>
-    </div>
-  </section>
-
-  <section>
-    <h2>About</h2>
-    <div class="about">
-      <img src="brandon-li.jpg" width="750" height="1000" loading="lazy" alt="Brandon sitting in a glass cabin high above a harbor">
-      <div>
-        <p>I started programming because I wanted to understand how things work. I still get excited about an elegant solution to a hard problem.</p>
-        <p>I studied finance and computer science at Washington University in St. Louis, and I'm an AWS Certified Solutions Architect.</p>
-        <p>I live in Fort Worth, Texas with two cats, Big Mac and Monstruo. Away from the keyboard I'm usually exercising or trying a new restaurant.</p>
-        <p><a href="mailto:li.brandon@outlook.com">li.brandon@outlook.com</a></p>
-      </div>
-    </div>
+  <section aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <ul>
+      <li>
+        <img src="images/block.svg" width="48" height="48" alt="">
+        <div>
+          <h3><a href="https://github.com/li-brandon/block">Block</a></h3>
+          <p>A Mac menu bar app that blocks the sites you list, only in the browsers you pick.</p>
+        </div>
+      </li>
+      <li>
+        <img src="images/ryuuji.png" width="48" height="48" alt="">
+        <div>
+          <h3><a href="https://github.com/li-brandon/ryuuji">Ryuuji</a></h3>
+          <p>A native Mac app for tracking the shows, movies and anime you've watched or want to watch.</p>
+        </div>
+      </li>
+      <li>
+        <img src="images/spotkit.svg" width="48" height="48" alt="">
+        <div>
+          <h3><a href="https://spotkit.vercel.app/">SpotKit</a></h3>
+          <p>A Spotify toolkit. Connect your account to explore your profile and find playlist covers.</p>
+        </div>
+      </li>
+    </ul>
   </section>
 </main>
-
-<script type="module">
-import { charsAt, matched, wpm } from "./typing.js";
-
-const BEST = 175;
-const heading = document.querySelector("h1");
-const status = document.getElementById("status");
-const button = document.getElementById("start");
-const entry = document.getElementById("entry");
-const text = heading.textContent;
-
-heading.innerHTML = '<span class="sr"></span><span aria-hidden="true"><span></span><i></i><span class="rest"></span></span>';
-heading.firstChild.textContent = text;
-const [typed, caret, rest] = heading.lastChild.children;
-
-function show(n) {
-  typed.textContent = text.slice(0, n);
-  rest.textContent = text.slice(n);
-}
-
-let replay = 0;
-let startedAt = 0;
-
-function stop(message) {
-  startedAt = 0;
-  entry.hidden = true;
-  entry.value = "";
-  show(text.length);
-  status.textContent = message;
-  button.hidden = false;
-}
-
-button.addEventListener("click", () => {
-  cancelAnimationFrame(replay);
-  show(0);
-  status.textContent = "Type the sentence. The clock starts on your first letter.";
-  button.textContent = "Try again";
-  entry.hidden = false;
-  entry.focus({ preventScroll: true });
-  button.hidden = true;
-  heading.scrollIntoView({ block: "nearest" });
-});
-
-entry.addEventListener("input", () => {
-  const n = matched(entry.value, text);
-  if (n < entry.value.length) {
-    caret.getAnimations().forEach((a) => a.cancel());
-    caret.animate([{ color: "var(--untyped)", scale: "2 1" }, {}], 250);
-  }
-  entry.value = text.slice(0, n);
-  show(n);
-  if (n && !startedAt) startedAt = performance.now();
-  if (n === text.length) {
-    const speed = wpm(n - 1, performance.now() - startedAt);
-    stop(`You typed it at ${speed} words per minute. ${speed > BEST ? "You beat me." : `My best is ${BEST}.`}`);
-    button.focus({ preventScroll: true });
-  }
-});
-entry.addEventListener("paste", (e) => e.preventDefault());
-entry.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape") return;
-  button.hidden = false;
-  button.focus();
-});
-entry.addEventListener("blur", () => {
-  if (!entry.hidden) stop(`My best is ${BEST} words per minute.`);
-});
-
-show(text.length);
-button.hidden = false;
-
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  show(0);
-  await document.fonts.ready;
-  let begin;
-  const tick = (now) => {
-    begin ??= now + 500;
-    const n = charsAt(Math.max(0, now - begin), BEST, text.length);
-    show(n);
-    if (n < text.length) replay = requestAnimationFrame(tick);
-  };
-  // A visitor can start typing before the font arrives.
-  if (entry.hidden) replay = requestAnimationFrame(tick);
-}
-</script>
 </body>
 </html>
