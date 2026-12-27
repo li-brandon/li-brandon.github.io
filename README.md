@@ -7,6 +7,9 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 | Page | File | What it holds |
 | --- | --- | --- |
 | Home | `index.html` | Photo, introduction, work experience and projects |
+| Blog | `blog/index.html` | The list of posts. Each post is a folder next to it |
+| Travel | `travel/index.html` | Trips, each with notes and photos |
+| Restaurants | `restaurants/index.html` | Reviews, grouped by city |
 | Pokémon | `pokemon/index.html` | A binder of cards, read from `pokemon/cards.json` |
 
 Shared files:
@@ -16,8 +19,9 @@ Shared files:
 | `style.css` | Styles for every page, with the light and dark colors at the top |
 | `site.js` | The light and dark button in the header |
 | `home.js`, `typing.js` | The sentence on the home page that types itself |
+| `lightbox.js` | Opens a photo over the page, on Travel and Restaurants |
 | `pokemon/binder.js`, `pokemon/binder.css` | The binder and the opened card |
-| `images/` | The photo of Brandon, logos and icons |
+| `images/` | The photo of Brandon, logos, icons and sample pictures |
 | `og.png` | The preview image shown when someone shares a link |
 
 ## Run it locally
@@ -43,6 +47,28 @@ The tests check that every page has the same header, that every link and picture
 GitHub Pages serves the root of `main`. A push to `main` publishes the site.
 
 ## Add content
+
+Each page has a comment that marks where new content goes.
+
+### A blog post
+
+1. Copy the `blog/sample-post` folder and rename it. The folder name becomes the address, such as `/blog/my-post/`.
+2. Change the title, the date, the text and the addresses in its `<head>`.
+3. Add a line for it to the list in `blog/index.html`, newest first.
+
+### A trip
+
+1. Make a folder for its photos, such as `travel/kyoto-2027/`.
+2. Copy an `<article>` in `travel/index.html` and change its name, dates and notes.
+3. Point each photo's `href` and `src` at a file in the folder, and describe the photo in `alt`. The description also shows under the opened photo.
+
+### A restaurant review
+
+1. Copy an `<article>` in `restaurants/index.html` into the right city, best first.
+2. Set the rating in both places on its `rating` line. Half stars work, such as `3.5`.
+3. Put photos in a folder such as `restaurants/name-of-place/`. A review can have no photos.
+
+For a new city, copy a whole `<section>`, give it a new `id`, and add a link to it in the list under the page's title.
 
 ### Photos
 
