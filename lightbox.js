@@ -53,3 +53,18 @@ dialog.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") step(-1);
   if (event.key === "ArrowRight") step(1);
 });
+
+// A sideways swipe moves between photos. A pinch, or a drag across a zoomed photo, doesn't.
+let down = null;
+dialog.addEventListener(
+  "touchstart",
+  ({ touches }) => (down = touches.length === 1 && visualViewport.scale <= 1.01 ? { x: touches[0].clientX, y: touches[0].clientY } : null),
+  { passive: true },
+);
+dialog.addEventListener("touchend", ({ changedTouches: [touch] }) => {
+  if (!down) return;
+  const [x, y] = [touch.clientX - down.x, touch.clientY - down.y];
+  down = null;
+  if (Math.abs(x) >= 40 && Math.abs(x) >= Math.abs(y) * 1.5) step(x < 0 ? 1 : -1);
+});
+dialog.addEventListener("touchcancel", () => (down = null));
