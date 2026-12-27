@@ -42,6 +42,24 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Safari on iOS 26 cuts fixed layers off above its bottom bar, so the page itself goes dark behind an open photo or card.
+   iOS 26.1 gives its bars the color of a fixed layer and keeps it after the layer closes, so the photo layer has none. */
+@supports (-webkit-touch-callout: none) {
+  body:has(.lightbox[open], .viewer[data-open]) {
+    background: rgb(12 12 13);
+    transition: background 0.25s ease;
+  }
+
+  body:has(.lightbox[open], .viewer[data-open]) > :not(dialog) {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  body > .lightbox {
+    background: none;
+  }
+}
+
 .site,
 main {
   max-width: 38rem;
