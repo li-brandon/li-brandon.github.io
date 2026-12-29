@@ -42,10 +42,10 @@ function entry({ id, title, link, poster, watched, rating, review }) {
   const lines = [
     `<li data-id="${id}" data-watched="${watched}">`,
     `  <a href="${link}"><span class="photo"><img src="${poster}" width="600" height="900" alt="" loading="lazy"></span>${title}</a>`,
-    '  <p class="seen">',
+    (rating || watched) && '  <p class="seen">',
     rating && `    <span class="rating" style="--rating: ${rating}"><span class="sr">Rated ${rating} out of 5</span></span>`,
     watched && `    <time datetime="${watched}"><span class="sr">Watched </span>${day.format(new Date(watched))}</time>`,
-    "  </p>",
+    (rating || watched) && "  </p>",
     review && `  <p class="review">${review}</p>`,
     "</li>",
   ];
