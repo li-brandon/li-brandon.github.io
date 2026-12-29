@@ -19,7 +19,7 @@ Shared files:
 | File | Purpose |
 | --- | --- |
 | `style.css` | Styles for every page, with the light and dark colors at the top |
-| `site.js` | The light and dark button in the header |
+| `site.js` | The light and dark button and Hobbies menu in the header |
 | `home.js`, `typing.js` | The sentence on the home page that types itself |
 | `lightbox.js` | Opens a photo over the page, on Travel and Restaurants |
 | `pokemon/binder.js`, `pokemon/binder.css` | The binder and the opened card |
