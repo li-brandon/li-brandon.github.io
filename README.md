@@ -21,6 +21,7 @@ Shared files:
 | `style.css` | Styles for every page, with the light and dark colors at the top |
 | `site.js` | The light and dark button in the header |
 | `home.js`, `typing.js` | The sentence on the home page that types itself |
+| `monkeytype.js` | Mode tabs, personal best details, pace preview and live refresh for the Monkeytype widget |
 | `lightbox.js` | Opens a photo over the page, on Travel and Restaurants |
 | `pokemon/binder.js`, `pokemon/binder.css` | The binder and the opened card |
 | `filter.js` | The buttons that show one year of films, or webtoons with one status |
@@ -122,9 +123,13 @@ You can also edit `pokemon/cards.json` by hand:
 - Add `"note"` to a card to show a line of your own when the card is open.
 - Set `"image"` yourself when TCGdex has no picture of a card. It can be a file in this repository, such as `/pokemon/my-card.jpg`.
 
-## Update the typing record
+## Update the typing stats
 
-Change `175` in two places: the `#status` text in `index.html` and the `BEST` constant in `home.js`.
+The `Monkeytype` workflow in `.github/workflows/monkeytype.yml` refreshes the typing widget and `#status` best speed in `index.html` from [Monkeytype](https://monkeytype.com/profile/li-brandon) once a day. To update sooner, run the workflow from the Actions tab, or run this and push the change:
+
+```sh
+node scripts/update-monkeytype.mjs
+```
 
 ## Credits
 
