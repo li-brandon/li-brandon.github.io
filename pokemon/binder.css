@@ -228,7 +228,6 @@ button.pocket {
 }
 
 .tilt > i {
-  --rainbow: #ff3d6e, #ffb52e, #f4ff4d, #3dff8f, #2ee6ff, #4a63ff, #d63dff, #ff3d6e;
   opacity: 0;
   transition: opacity 0.4s ease;
 }
@@ -238,16 +237,9 @@ button.pocket {
 }
 
 .foil {
-  background: linear-gradient(115deg, var(--rainbow));
+  background: linear-gradient(115deg, #ff3d6e, #ffb52e, #f4ff4d, #3dff8f, #2ee6ff, #4a63ff, #d63dff, #ff3d6e);
   background-size: 300% 300%;
   mix-blend-mode: color-dodge;
-}
-
-.edge {
-  padding: 2.4%;
-  background: linear-gradient(115deg, var(--rainbow), var(--rainbow));
-  background-size: 260% 260%;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
 .about {
@@ -315,10 +307,6 @@ button.pocket {
 
 .viewer[data-open] .foil {
   opacity: 0.2;
-}
-
-.viewer[data-open] .edge {
-  opacity: 0.85;
 }
 
 .viewer[data-open] .about {
