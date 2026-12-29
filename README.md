@@ -98,6 +98,12 @@ node scripts/update-webtoons.mjs 120980
 
 To show a different title from AniList's, put it after the ID: `node scripts/update-webtoons.mjs 120980 "Nano Machine"`.
 
+To rate one from 0.5 to 5 stars, use its ID. A rating of 0 takes the stars away:
+
+```sh
+node scripts/update-webtoons.mjs rate 120980 4.5
+```
+
 To remove a webtoon, delete its `<li>`. The `Webtoons` workflow in `.github/workflows/webtoons.yml` refreshes every status and cover once a day. To do that sooner, run the script with nothing after it.
 
 ### A Pokémon card
