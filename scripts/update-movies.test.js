@@ -4,7 +4,7 @@ import { films, update } from "./update-movies.mjs";
 
 const item = (id, { title = "Film", watched = "2026-12-01", rating = "3.5", kind = "watch", words = "Watched on Tuesday." } = {}) => `<item>
   <link>https://letterboxd.com/bli0706/film/film/</link> <guid isPermaLink="false">letterboxd-${kind}-${id}</guid>
-  <letterboxd:watchedDate>${watched}</letterboxd:watchedDate> <letterboxd:filmTitle>${title}</letterboxd:filmTitle> <letterboxd:filmYear>2026</letterboxd:filmYear>
+  <letterboxd:watchedDate>${watched}</letterboxd:watchedDate> <letterboxd:filmTitle>${title}</letterboxd:filmTitle>
   ${rating && `<letterboxd:memberRating>${rating}</letterboxd:memberRating>`}
   <description><![CDATA[ <p><img src="https://a.ltrbxd.com/resized/a-0-600-0-900-crop.jpg?v=1"/></p> <p>${words}</p> ]]></description> </item>`;
 const page = '<ul class="films">\n  </ul>';
@@ -39,8 +39,9 @@ test("films are in the order watched, and older ones stay once the feed drops th
 });
 
 test("the date watched is the same day in every time zone, and can be missing", () => {
-  assert.ok(update(page, item(1, { watched: "2026-12-01" })).includes('<time datetime="2026-12-01">Dec 1, 2026</time>'));
+  assert.ok(update(page, item(1, { watched: "2026-12-01" })).includes('<time datetime="2026-12-01"><span class="sr">Watched </span>Dec 1, 2026</time>'));
   assert.ok(!update(page, item(1, { watched: "" })).includes("<time"));
+  assert.ok(!update(page, item(1, { watched: "", rating: "" })).includes("seen"));
 });
 
 test("an empty feed leaves the page alone", () => {
