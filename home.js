@@ -1,13 +1,13 @@
 // The first sentence types itself at Brandon's best speed, and visitors can race it.
 import { charsAt, matched, wpm } from "./typing.js";
 
-const BEST = 175;
 const sentence = document.getElementById("sentence");
 const status = document.getElementById("status");
 const button = document.getElementById("start");
 const entry = document.getElementById("entry");
 const text = sentence.textContent;
-const resting = status.textContent;
+const best = () => Number(status.dataset.best) || 175;
+const resting = () => `I type up to ${best()} words per minute.`;
 
 // Screen readers get the whole sentence once, not one letter at a time.
 sentence.innerHTML = '<span class="sr"></span><span aria-hidden="true"><span></span><i></i><span class="rest"></span></span>';
@@ -53,7 +53,8 @@ entry.addEventListener("input", () => {
   if (n && !startedAt) startedAt = performance.now();
   if (n === text.length) {
     const speed = wpm(n - 1, performance.now() - startedAt);
-    stop(`You typed it at ${speed} words per minute. ${speed > BEST ? "You beat me." : `My best is ${BEST}.`}`);
+    const record = best();
+    stop(`You typed it at ${speed} words per minute. ${speed > record ? "You beat me." : `My best is ${record}.`}`);
     button.focus({ preventScroll: true });
   }
 });
@@ -64,7 +65,7 @@ entry.addEventListener("keydown", (event) => {
   button.focus();
 });
 entry.addEventListener("blur", () => {
-  if (!entry.hidden) stop(resting);
+  if (!entry.hidden) stop(resting());
 });
 
 show(text.length);
@@ -86,7 +87,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && firstTime()) {
   let begin;
   const tick = (now) => {
     begin ??= now + 500;
-    const n = charsAt(Math.max(0, now - begin), BEST, text.length);
+    const n = charsAt(Math.max(0, now - begin), best(), text.length);
     show(n);
     if (n < text.length) replay = requestAnimationFrame(tick);
   };
