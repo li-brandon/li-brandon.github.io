@@ -4,6 +4,7 @@
 //   node scripts/update-webtoons.mjs "nano machine"      lists the webtoons with that name
 //   node scripts/update-webtoons.mjs 120980              adds that one to the top of the page
 //   node scripts/update-webtoons.mjs 120980 "My title"   adds it under a title of your own
+//   node scripts/update-webtoons.mjs rate 120980 4.5     gives it that many stars, or none with 0
 //
 // .github/workflows/webtoons.yml runs the first one every day.
 
@@ -24,18 +25,36 @@ function entry({ id, status, coverImage }, title) {
   if (!/^https:\/\/s4\.anilist\.co\/[\w/.-]+$/.test(cover)) throw new Error(`AniList has no usable cover for ${id}`);
   return `    <li data-id="${id}" data-group="${STATUS[status]}">
       <a href="https://anilist.co/manga/${id}"><span class="photo"><img src="${cover}" width="460" height="690" alt="" loading="lazy"></span>${title}</a>
-      <p class="quiet">${STATUS[status]}</p>
+      <p class="seen">
+        <span class="quiet">${STATUS[status]}</span>
+      </p>
     </li>
 `;
+}
+
+/** A webtoon's part of the page with this many stars in place of any it had. */
+function withStars(text, stars) {
+  const line = `        <span class="rating" style="--rating: ${stars}"><span class="sr">Rated ${stars} out of 5</span></span>\n`;
+  return text.replace(/ *<span class="rating".*\n/, "").replace('<p class="seen">\n', (open) => open + (stars ? line : ""));
 }
 
 /** The AniList IDs on the page, in order. */
 export const ids = (html) => [...html.matchAll(ENTRY)].map(([, id]) => Number(id));
 
-/** The page with the status and cover AniList has now. A webtoon AniList no longer has stays as it was. */
+/** The page with the status and cover AniList has now. Titles and ratings stay. A webtoon AniList no longer has stays as it was. */
 export function refresh(html, found) {
   const byId = new Map(found.map((webtoon) => [webtoon.id, webtoon]));
-  return html.replace(ENTRY, (text, id, title) => (byId.has(Number(id)) ? entry(byId.get(Number(id)), title) : text));
+  return html.replace(ENTRY, (text, id, title) => {
+    if (!byId.has(Number(id))) return text;
+    return withStars(entry(byId.get(Number(id)), title), Number(text.match(/--rating: ([\d.]+)/)?.[1] ?? 0));
+  });
+}
+
+/** The page with one webtoon's rating changed. */
+export function rate(html, id, stars) {
+  if (!ids(html).includes(id)) throw new Error(`${id} is not on the page`);
+  if (!(stars >= 0 && stars <= 5 && Number.isInteger(stars * 2))) throw new Error("A rating is 0 to 5, in half stars");
+  return html.replace(ENTRY, (text, other) => (Number(other) === id ? withStars(text, stars) : text));
 }
 
 /** The page with one more webtoon at the top. */
@@ -65,7 +84,7 @@ async function byIds(all) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  const [wanted, title] = process.argv.slice(2);
+  const [wanted, title, stars] = process.argv.slice(2);
   const html = await readFile(PAGE, "utf8");
   let next = html;
   if (!wanted) {
@@ -74,6 +93,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
     if (!found.length) throw new Error("AniList has none of the webtoons on the page");
     for (const id of all) if (!found.some((webtoon) => webtoon.id === id)) console.warn(`AniList no longer has ${id}, so it stays as it was.`);
     next = refresh(html, found);
+    console.log(next === html ? "Nothing changed." : "Updated webtoons/index.html.");
+  } else if (wanted === "rate") {
+    next = rate(html, Number(title), Number(stars || NaN));
     console.log(next === html ? "Nothing changed." : "Updated webtoons/index.html.");
   } else if (/^\d+$/.test(wanted)) {
     const [webtoon] = await byIds([Number(wanted)]);
