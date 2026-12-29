@@ -470,6 +470,16 @@ ul {
 
 /* Movies */
 
+#years button {
+  padding-block: 0.4rem;
+  color: var(--quiet);
+}
+
+#years button:hover,
+#years [aria-pressed="true"] {
+  color: var(--text);
+}
+
 .films {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

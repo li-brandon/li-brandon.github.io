@@ -37,11 +37,13 @@ export function films(xml) {
   });
 }
 
+const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+
 function entry({ id, title, link, poster, year, watched, rating, review }) {
   const lines = [
     `<li data-id="${id}" data-watched="${watched}">`,
-    `  <a href="${link}"><span class="photo"><img src="${poster}" width="600" height="900" alt="" loading="lazy"></span>${title}</a>`,
-    `  <p class="quiet">${year}</p>`,
+    `  <a href="${link}"><span class="photo"><img src="${poster}" width="600" height="900" alt="" loading="lazy"></span>${title}</a> <span class="quiet">${year}</span>`,
+    watched && `  <p class="quiet"><span class="sr">Watched </span><time datetime="${watched}">${day.format(new Date(watched))}</time></p>`,
     rating && `  <p class="rating" style="--rating: ${rating}"><span class="sr">Rated </span>${rating}<span class="sr"> out of 5</span></p>`,
     review && `  <p class="review">${review}</p>`,
     "</li>",
