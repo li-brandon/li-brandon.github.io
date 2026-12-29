@@ -6,7 +6,7 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 
 | Page | File | What it holds |
 | --- | --- | --- |
-| Home | `index.html` | Photo, introduction, work experience and projects |
+| Home | `index.html` | Photo, introduction, work experience, education and projects |
 | Blog | `blog/index.html` | The list of posts. Each post is a folder next to it |
 | Travel | `travel/index.html` | Trips, each with notes and photos |
 | Restaurants | `restaurants/index.html` | Reviews, grouped by city |
@@ -96,6 +96,6 @@ Change `175` in two places: the `#status` text in `index.html` and the `BEST` co
 
 ## Credits
 
-The Fidelity and Fidelity Labs logos are trademarks of FMR LLC. They are here only to name Brandon's employers.
+The Fidelity and Fidelity Labs logos are trademarks of FMR LLC. The WashU shield is a trademark of Washington University in St. Louis. They are here only to name Brandon's employers and college.
 
 The Pokémon page is unofficial and not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Card pictures load from TCGdex and the [Pokémon TCG API](https://pokemontcg.io).
