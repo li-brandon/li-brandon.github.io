@@ -72,7 +72,7 @@ function glare(x, y) {
 
 /** The card rocks slowly on its own, and follows the pointer when there is one. */
 function rock() {
-  const [shine, ...foils] = tilt.querySelectorAll("i");
+  const [shine, foil] = tilt.querySelectorAll("i");
   let previous = performance.now();
   let clock = 0;
   let x = 0;
@@ -87,7 +87,7 @@ function rock() {
     y += (target.y - y) * ease;
     tilt.style.transform = `rotateX(${-y * 15}deg) rotateY(${x * 24}deg)`;
     shine.style.background = glare(x, y);
-    for (const foil of foils) foil.style.backgroundPosition = `${50 + x * 50}% ${50 + y * 50}%`;
+    foil.style.backgroundPosition = `${50 + x * 50}% ${50 + y * 50}%`;
     frame = requestAnimationFrame(tick);
   };
   frame = requestAnimationFrame(tick);
@@ -117,7 +117,7 @@ function open(card, from) {
   else logo.removeAttribute("src");
 
   // Opens with the small scan that is already on the page, then swaps to the large one once it loads.
-  tilt.replaceChildren(scan(card, card.thumb ?? card.image), el("i", "glare"), el("i", "foil"), el("i", "edge"));
+  tilt.replaceChildren(scan(card, card.thumb ?? card.image), el("i", "glare"), el("i", "foil"));
   if (card.thumb && card.image) {
     const sharp = el("img", "scan");
     sharp.alt = "";
