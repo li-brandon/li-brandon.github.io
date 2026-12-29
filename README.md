@@ -10,6 +10,7 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 | Blog | `blog/index.html` | The list of posts. Each post is a folder next to it |
 | Travel | `travel/index.html` | Trips, each with notes and photos |
 | Restaurants | `restaurants/index.html` | Reviews, grouped by city |
+| Movies | `movies/index.html` | Films from Letterboxd, updated every day |
 | Pokémon | `pokemon/index.html` | A binder of cards, read from `pokemon/cards.json` |
 
 Shared files:
@@ -40,7 +41,7 @@ This needs Node.js 22.7 or later.
 node --test
 ```
 
-The tests check that every page has the same header, that every link and picture points at a file, that every card has its details, and that no photo holds a GPS location.
+The tests check that every page has the same header, that every link and picture points at a file, that every card has its details, that films from Letterboxd are read correctly, and that no photo holds a GPS location.
 
 ## Deploy
 
@@ -74,6 +75,16 @@ For a new city, copy a whole `<section>`, give it a new `id`, and add a link to 
 
 Export photos as JPEG, about 1600 pixels on the long side, **without location details**. In the Photos app on a Mac, choose File, Export, and untick "Location Information". `node --test` fails if a JPEG still holds a GPS location.
 
+### A movie
+
+Log it on [Letterboxd](https://letterboxd.com/bli0706/). The `Movies` workflow in `.github/workflows/movies.yml` copies new entries into `movies/index.html` once a day. To update sooner, run the workflow from the Actions tab, or run this and push the change:
+
+```sh
+node scripts/update-movies.mjs
+```
+
+Letterboxd shares only the newest entries, so the page keeps the older ones it already has. To remove one of those, delete its `<li>`. Reviews marked as spoilers show without their text.
+
 ### A Pokémon card
 
 Look up the card's ID by name, then add it:
@@ -97,5 +108,7 @@ Change `175` in two places: the `#status` text in `index.html` and the `BEST` co
 ## Credits
 
 The Fidelity and Fidelity Labs logos are trademarks of FMR LLC. The WashU shield is a trademark of Washington University in St. Louis. They are here only to name Brandon's employers and college.
+
+Movie posters load from Letterboxd.
 
 The Pokémon page is unofficial and not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Card pictures load from TCGdex and the [Pokémon TCG API](https://pokemontcg.io).
