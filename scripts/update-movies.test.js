@@ -38,6 +38,11 @@ test("films are in the order watched, and older ones stay once the feed drops th
   assert.equal(update(after, item(2, { watched: "2026-03-01" }) + item(4, { watched: "2026-04-01" })), after);
 });
 
+test("the date watched is the same day in every time zone, and can be missing", () => {
+  assert.ok(update(page, item(1, { watched: "2026-12-01" })).includes('<time datetime="2026-12-01">Dec 1, 2026</time>'));
+  assert.ok(!update(page, item(1, { watched: "" })).includes("<time"));
+});
+
 test("an empty feed leaves the page alone", () => {
   assert.throws(() => update(page, "<rss></rss>"), /no films/);
 });

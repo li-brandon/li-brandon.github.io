@@ -22,6 +22,7 @@ Shared files:
 | `home.js`, `typing.js` | The sentence on the home page that types itself |
 | `lightbox.js` | Opens a photo over the page, on Travel and Restaurants |
 | `pokemon/binder.js`, `pokemon/binder.css` | The binder and the opened card |
+| `movies/movies.js` | The buttons that show one year of films |
 | `images/` | The photo of Brandon, logos, icons and sample pictures |
 | `og.png` | The preview image shown when someone shares a link |
 
