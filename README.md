@@ -11,6 +11,7 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 | Travel | `travel/index.html` | Trips, each with notes and photos |
 | Restaurants | `restaurants/index.html` | Reviews, grouped by city |
 | Movies | `movies/index.html` | Films from Letterboxd, updated every day |
+| Webtoons | `webtoons/index.html` | Webtoons Brandon is reading, with a status from AniList that updates every day |
 | Pokémon | `pokemon/index.html` | A binder of cards, read from `pokemon/cards.json` |
 
 Shared files:
@@ -22,7 +23,7 @@ Shared files:
 | `home.js`, `typing.js` | The sentence on the home page that types itself |
 | `lightbox.js` | Opens a photo over the page, on Travel and Restaurants |
 | `pokemon/binder.js`, `pokemon/binder.css` | The binder and the opened card |
-| `movies/movies.js` | The buttons that show one year of films |
+| `filter.js` | The buttons that show one year of films, or webtoons with one status |
 | `images/` | The photo of Brandon, logos, icons and sample pictures |
 | `og.png` | The preview image shown when someone shares a link |
 
@@ -42,7 +43,7 @@ This needs Node.js 22.7 or later.
 node --test
 ```
 
-The tests check that every page has the same header, that every link and picture points at a file, that every card has its details, that films from Letterboxd are read correctly, and that no photo holds a GPS location.
+The tests check that every page has the same header, that every link and picture points at a file, that every card has its details, that films from Letterboxd and webtoons from AniList are handled correctly, and that no photo holds a GPS location.
 
 ## Deploy
 
@@ -86,6 +87,19 @@ node scripts/update-movies.mjs
 
 Letterboxd shares only the newest entries, so the page keeps the older ones it already has. To remove one of those, delete its `<li>`. Reviews marked as spoilers show without their text.
 
+### A webtoon
+
+Look up its [AniList](https://anilist.co) ID by name, then add it to the top of the page:
+
+```sh
+node scripts/update-webtoons.mjs "nano machine"
+node scripts/update-webtoons.mjs 120980
+```
+
+To show a different title from AniList's, put it after the ID: `node scripts/update-webtoons.mjs 120980 "Nano Machine"`.
+
+To remove a webtoon, delete its `<li>`. The `Webtoons` workflow in `.github/workflows/webtoons.yml` refreshes every status and cover once a day. To do that sooner, run the script with nothing after it.
+
 ### A Pokémon card
 
 Look up the card's ID by name, then add it:
@@ -110,6 +124,6 @@ Change `175` in two places: the `#status` text in `index.html` and the `BEST` co
 
 The Fidelity and Fidelity Labs logos are trademarks of FMR LLC. The WashU shield is a trademark of Washington University in St. Louis. They are here only to name Brandon's employers and college.
 
-Movie posters load from Letterboxd.
+Movie posters load from Letterboxd, and webtoon covers from AniList.
 
 The Pokémon page is unofficial and not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Card pictures load from TCGdex and the [Pokémon TCG API](https://pokemontcg.io).
