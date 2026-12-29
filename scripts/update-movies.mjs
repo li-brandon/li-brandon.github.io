@@ -29,7 +29,6 @@ export function films(xml) {
       title,
       link,
       poster,
-      year: safe(field("letterboxd:filmYear")),
       watched: safe(field("letterboxd:watchedDate")),
       rating: Number(field("letterboxd:memberRating")),
       review: kind === "review" && !/may contain spoilers/i.test(words) ? words : "",
@@ -39,12 +38,14 @@ export function films(xml) {
 
 const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
-function entry({ id, title, link, poster, year, watched, rating, review }) {
+function entry({ id, title, link, poster, watched, rating, review }) {
   const lines = [
     `<li data-id="${id}" data-watched="${watched}">`,
-    `  <a href="${link}"><span class="photo"><img src="${poster}" width="600" height="900" alt="" loading="lazy"></span>${title}</a> <span class="quiet">${year}</span>`,
-    watched && `  <p class="quiet"><span class="sr">Watched </span><time datetime="${watched}">${day.format(new Date(watched))}</time></p>`,
-    rating && `  <p class="rating" style="--rating: ${rating}"><span class="sr">Rated </span>${rating}<span class="sr"> out of 5</span></p>`,
+    `  <a href="${link}"><span class="photo"><img src="${poster}" width="600" height="900" alt="" loading="lazy"></span>${title}</a>`,
+    '  <p class="seen">',
+    rating && `    <span class="rating" style="--rating: ${rating}"><span class="sr">Rated ${rating} out of 5</span></span>`,
+    watched && `    <time datetime="${watched}"><span class="sr">Watched </span>${day.format(new Date(watched))}</time>`,
+    "  </p>",
     review && `  <p class="review">${review}</p>`,
     "</li>",
   ];

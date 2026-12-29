@@ -502,6 +502,36 @@ ul {
   aspect-ratio: 2 / 3;
 }
 
+.films .seen {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 0.15rem;
+}
+
+.films .rating::before {
+  margin: 0;
+}
+
+.films time {
+  margin-left: auto;
+  color: var(--quiet);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* No room for the stars and the date side by side. */
+@media (max-width: 26rem) {
+  .films .seen {
+    display: grid;
+  }
+
+  .films time {
+    margin: 0;
+  }
+}
+
 .films .review {
   margin-top: 0.4rem;
   color: var(--quiet);
