@@ -468,15 +468,15 @@ ul {
   }
 }
 
-/* Movies */
+/* Movies and webtoons */
 
-#years button {
+#filter button {
   padding-block: 0.4rem;
   color: var(--quiet);
 }
 
-#years button:hover,
-#years [aria-pressed="true"] {
+#filter button:hover,
+#filter [aria-pressed="true"] {
   color: var(--text);
 }
 
