@@ -108,7 +108,7 @@ node scripts/update-kdramas.mjs "goblin"
 node scripts/update-kdramas.mjs 16150 finished
 ```
 
-You can add a rating from 0.5 to 5 stars, or 0 for none, and then a title of your own:
+You can add a rating up to 5 stars, in quarters, or 0 for none, and then a title of your own:
 
 ```sh
 node scripts/update-kdramas.mjs 16150 finished 4.5 "Goblin"

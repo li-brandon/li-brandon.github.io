@@ -28,6 +28,7 @@ test("a refresh changes only the posters it has a usable one for", () => {
 
 test("a status, rating or poster the page can't show is refused", () => {
   assert.throws(() => put(two, show(3), "paused"), /status/);
-  for (const stars of [-1, 5.5, 4.2, NaN]) assert.throws(() => put(two, show(3), "finished", stars), /half stars/);
+  for (const stars of [-1, 5.5, 4.2, NaN]) assert.throws(() => put(two, show(3), "finished", stars), /quarter stars/);
+  assert.ok(put(two, show(3), "finished", 4.75).includes("--rating: 4.75"));
   assert.throws(() => put(two, { ...show(3), poster: '"onerror="x' }, "finished"), /poster/);
 });

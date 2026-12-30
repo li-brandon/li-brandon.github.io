@@ -39,7 +39,7 @@ async function find(all) {
 /** The page with this title in it: at the top if it is new, or changed where it is. */
 export function put(html, { id, title, poster }, status, stars, name) {
   if (!Object.hasOwn(STATUS, status)) throw new Error(`The status is one of ${Object.keys(STATUS).join(", ")}`);
-  if (stars !== undefined && !(stars >= 0 && stars <= 5 && Number.isInteger(stars * 2))) throw new Error("A rating is 0 to 5, in half stars");
+  if (stars !== undefined && !(stars >= 0 && stars <= 5 && Number.isInteger(stars * 4))) throw new Error("A rating is 0 to 5, in quarter stars");
   if (!POSTER.test(poster)) throw new Error(`There is no usable poster for ${id}`);
   const entry = (title, stars) =>
     withStars(
