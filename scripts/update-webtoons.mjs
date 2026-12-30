@@ -13,10 +13,10 @@ import { pathToFileURL } from "node:url";
 
 const PAGE = new URL("../webtoons/index.html", import.meta.url);
 const OPEN = '<ul class="films">\n';
-const ENTRY = / *<li data-id="(\d+)" data-group="[^"]*">\n *<a [^>]*>.*<\/span>(.*)<\/a>\n[\s\S]*?<\/li>\n/g;
+export const ENTRY = / *<li data-id="(\d+)" data-group="[^"]*">\n *<a [^>]*>.*<\/span>(.*)<\/a>\n[\s\S]*?<\/li>\n/g;
 const STATUS = { RELEASING: "Ongoing", FINISHED: "Completed", HIATUS: "Hiatus", CANCELLED: "Cancelled", NOT_YET_RELEASED: "Upcoming" };
 
-const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+export const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** One webtoon's part of the page. The title is HTML already. */
 function entry({ id, status, coverImage }, title) {
@@ -33,7 +33,7 @@ function entry({ id, status, coverImage }, title) {
 }
 
 /** A webtoon's part of the page with this many stars in place of any it had. */
-function withStars(text, stars) {
+export function withStars(text, stars) {
   const line = `        <span class="rating" style="--rating: ${stars}"><span class="sr">Rated ${stars} out of 5</span></span>\n`;
   return text.replace(/ *<span class="rating".*\n/, "").replace('<p class="seen">\n', (open) => open + (stars ? line : ""));
 }

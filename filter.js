@@ -1,9 +1,9 @@
-// Adds the buttons that show one group of a list, on Movies and Webtoons. Without this script, everything shows.
+// Adds the buttons that show one group of a list, on Movies, Webtoons, Anime and K-dramas. Without this script, everything shows.
 const filter = document.querySelector("#filter");
 if (filter) {
   const list = filter.dataset.list ? document.getElementById(filter.dataset.list) : document.querySelector(".films");
   const items = [...(list?.querySelectorAll("li") ?? [])];
-  // Films group by the year watched, and webtoons by their status.
+  // Films group by the year watched, and the rest by their status.
   const group = ({ dataset }) => dataset.group ?? dataset.watched?.slice(0, 4);
   const groups = new Set(items.map(group).filter(Boolean));
 

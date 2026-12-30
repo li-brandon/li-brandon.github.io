@@ -1,0 +1,29 @@
+name: Anime
+
+on:
+  schedule:
+    - cron: "57 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/update-anime.mjs
+      - run: node --test
+      - name: Publish if there is something new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore(anime): 🍱 Update anime from MyAnimeList"
+          git push
+          # A push made with the workflow's own token does not start a Pages build.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
