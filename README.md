@@ -57,15 +57,15 @@ node --test
 
 The tests check that every page has the same header, that every link and picture points at a file, that every card has its details, that films from Letterboxd webtoons from AniList, anime from MyAnimeList, and K-dramas from TVmaze are handled correctly, and that no photo holds a GPS location.
 
-## Change the styles
+## Change the styles or scripts
 
-After you change a `.css` file, run this and commit the pages it updates:
+After you change a `.css` or `.js` file, run this and commit the pages it updates:
 
 ```sh
 node scripts/stamp-styles.mjs
 ```
 
-It puts a hash of the stylesheet in every link to it (`/style.css?v=…`). GitHub Pages lets browsers keep a file for 10 minutes, so without a new address a visitor can get a new page with the old styles. `node --test` fails if you forget.
+It puts a hash of the file in every link to it (`/style.css?v=…`). GitHub Pages lets browsers keep a file for 10 minutes, so without a new address a visitor can get a new page with old styles or scripts. `node --test` fails if you forget.
 
 ## Deploy
 
