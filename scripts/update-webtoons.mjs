@@ -64,9 +64,9 @@ export function add(html, webtoon, title) {
   return html.replace(OPEN, () => OPEN + entry(webtoon, escape(title)));
 }
 
-/** The titles of one kind on AniList that match, 50 at most. */
-export async function anilist(filter, kind = "type: MANGA, format_not: NOVEL") {
-  const query = `{ Page(perPage: 50) { media(${filter}, ${kind}) {
+/** The webtoons on AniList that match, 50 at most. */
+async function anilist(filter) {
+  const query = `{ Page(perPage: 50) { media(${filter}, type: MANGA, format_not: NOVEL) {
     id status title { english romaji } synonyms coverImage { extraLarge } } } }`;
   const response = await fetch("https://graphql.anilist.co", {
     method: "POST",
@@ -77,9 +77,9 @@ export async function anilist(filter, kind = "type: MANGA, format_not: NOVEL") {
   return (await response.json()).data.Page.media;
 }
 
-export async function byIds(all, kind) {
+async function byIds(all) {
   const found = [];
-  for (let i = 0; i < all.length; i += 50) found.push(...(await anilist(`id_in: ${JSON.stringify(all.slice(i, i + 50))}`, kind)));
+  for (let i = 0; i < all.length; i += 50) found.push(...(await anilist(`id_in: ${JSON.stringify(all.slice(i, i + 50))}`)));
   return found;
 }
 

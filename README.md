@@ -11,7 +11,7 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 | Travel | `travel/index.html` | Trips, each with notes and photos |
 | Restaurants | `restaurants/index.html` | Reviews, grouped by city |
 | Movies | `movies/index.html` | Films and watchlist from Letterboxd, updated every day |
-| Anime | `anime/index.html` | Anime Brandon has watched, with details from AniList |
+| Anime | `anime/index.html` | Anime from MyAnimeList, updated every day |
 | K-dramas | `kdramas/index.html` | K-dramas Brandon has watched, with details from TVmaze |
 | Shows | `shows/index.html` | Other TV shows Brandon has watched, with details from TVmaze |
 | Webtoons | `webtoons/index.html` | Webtoons Brandon is reading, with a status from AniList that updates every day |
@@ -48,7 +48,7 @@ This needs Node.js 22.7 or later.
 node --test
 ```
 
-The tests check that every page has the same header, that every link and picture points at a file, that every card has its details, that films from Letterboxd webtoons from AniList, and anime, K-dramas and shows are handled correctly, and that no photo holds a GPS location.
+The tests check that every page has the same header, that every link and picture points at a file, that every card has its details, that films from Letterboxd webtoons from AniList, anime from MyAnimeList, and K-dramas and shows are handled correctly, and that no photo holds a GPS location.
 
 ## Deploy
 
@@ -92,9 +92,17 @@ node scripts/update-movies.mjs
 
 Letterboxd shares only the newest entries, so the page keeps the older ones it already has. To remove one of those, delete its `<li>`. Reviews marked as spoilers show without their text.
 
-### An anime, K-drama or show
+### An anime
 
-Look up its ID by name on the `anime`, `kdramas` or `shows` page, then add it with a status of `watching`, `finished` or `dropped`:
+Add it to [MyAnimeList](https://myanimelist.net/animelist/librandon0706). The `Anime` workflow in `.github/workflows/anime.yml` copies the list into `anime/index.html` once a day, without anything marked "Plan to Watch". Scores out of 10 become stars out of 5. To update sooner, run the workflow from the Actions tab, or run this and push the change:
+
+```sh
+node scripts/update-anime.mjs
+```
+
+### A K-drama or show
+
+Look up its ID by name for the `kdramas` or `shows` page, then add it with a status of `watching`, `finished` or `dropped`:
 
 ```sh
 node scripts/update-watched.mjs kdramas "goblin"
@@ -156,6 +164,6 @@ node scripts/update-monkeytype.mjs
 
 The Fidelity and Fidelity Labs logos are trademarks of FMR LLC. The WashU shield is a trademark of Washington University in St. Louis. They are here only to name Brandon's employers and college.
 
-Movie posters load from Letterboxd, and webtoon and anime covers from AniList. K-drama and show details and posters come from [TVmaze](https://www.tvmaze.com), under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
+Movie posters load from Letterboxd, webtoon covers from AniList, and anime posters from MyAnimeList. K-drama and show details and posters come from [TVmaze](https://www.tvmaze.com), under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The Pokémon page is unofficial and not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Card pictures load from TCGdex and the [Pokémon TCG API](https://pokemontcg.io).
