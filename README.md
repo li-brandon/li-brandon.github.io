@@ -6,7 +6,7 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 
 | Page | File | What it holds |
 | --- | --- | --- |
-| Home | `index.html` | Photo, introduction, work, projects and the latest cover from a few hobbies |
+| Home | `index.html` | Photo, introduction, work, education, projects and the latest cover from a few hobbies |
 | Hobbies | `hobbies/index.html` | A count and a few covers for each hobby |
 | Stats | `stats/index.html` | AI usage and typing stats |
 | About | `about/index.html` | Sends the old address to Home |

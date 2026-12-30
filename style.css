@@ -351,13 +351,17 @@ ul {
   white-space: nowrap;
 }
 
-/* The description goes under the name: always in Work, where names are long, and in every list on a phone. */
+/* The description goes under the name: always in Work and Education, where names are long, and in every list on a phone. */
 .rows.stacked li {
   grid-template-columns: 1.5rem 1fr auto;
 }
 
 .rows.stacked p {
   grid-area: 2 / 2 / auto / -1;
+}
+
+.rows.stacked p + p {
+  grid-row: 3;
 }
 
 @media (max-width: 38rem) {

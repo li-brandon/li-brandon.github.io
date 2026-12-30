@@ -6,17 +6,23 @@ const status = document.getElementById("status");
 const button = document.getElementById("start");
 const entry = document.getElementById("entry");
 const text = sentence.textContent;
+const whole = sentence.innerHTML;
 const best = () => Number(status.dataset.best) || 175;
 const resting = () => `I type up to ${best()} words per minute.`;
 
 // Screen readers get the whole sentence once, not one letter at a time.
 sentence.innerHTML = '<span class="sr"></span><span aria-hidden="true"><span></span><i></i><span class="rest"></span></span>';
-sentence.firstChild.textContent = text;
-const [typed, caret, rest] = sentence.lastChild.children;
+const [spoken, drawn] = sentence.children;
+const [typed, caret, rest] = drawn.children;
 
 function show(n) {
-  typed.textContent = text.slice(0, n);
+  const done = n === text.length;
+  // The link comes back once the sentence is whole, and then screen readers get it too.
+  if (done) typed.innerHTML = whole;
+  else typed.textContent = text.slice(0, n);
   rest.textContent = text.slice(n);
+  spoken.textContent = done ? "" : text;
+  drawn.ariaHidden = done ? null : "true";
 }
 
 let replay = 0;
