@@ -9,14 +9,15 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = new URL("../", import.meta.url);
 const COVERS = 4;
+// In alphabetical order, which both pages follow.
 const HOBBIES = [
-  { path: "movies", name: "Movies", unit: "films", lately: "Movie" },
-  { path: "books", name: "Books", unit: "books", lately: "Book" },
   { path: "anime", name: "Anime", unit: "shows", lately: "Anime" },
-  { path: "webtoons", name: "Webtoons", unit: "series", lately: "Webtoon" },
-  { path: "kdramas", name: "K-dramas", unit: "shows" },
+  { path: "books", name: "Books", unit: "books", lately: "Book" },
   { path: "games", name: "Games", unit: "games" },
+  { path: "kdramas", name: "K-dramas", unit: "shows" },
+  { path: "movies", name: "Movies", unit: "films", lately: "Movie" },
   { path: "pokemon", name: "Pokémon", unit: "cards" },
+  { path: "webtoons", name: "Webtoons", unit: "series", lately: "Webtoon" },
 ];
 const LATELY = /(<ul class="lately">\n)[\s\S]*?( *<\/ul>)/;
 const LIST = /(<ul class="hobbies">\n)[\s\S]*?( *<\/ul>)/;
