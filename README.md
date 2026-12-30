@@ -11,6 +11,9 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 | Travel | `travel/index.html` | Trips, each with notes and photos |
 | Restaurants | `restaurants/index.html` | Reviews, grouped by city |
 | Movies | `movies/index.html` | Films and watchlist from Letterboxd, updated every day |
+| Anime | `anime/index.html` | Anime Brandon has watched, with details from AniList |
+| K-dramas | `kdramas/index.html` | K-dramas Brandon has watched, with details from TVmaze |
+| Shows | `shows/index.html` | Other TV shows Brandon has watched, with details from TVmaze |
 | Webtoons | `webtoons/index.html` | Webtoons Brandon is reading, with a status from AniList that updates every day |
 | Pokémon | `pokemon/index.html` | A binder of cards, read from `pokemon/cards.json` |
 
@@ -24,7 +27,7 @@ Shared files:
 | `monkeytype.js` | Mode tabs, personal best details, pace preview and live refresh for the Monkeytype widget |
 | `lightbox.js` | Opens a photo over the page, on Travel and Restaurants |
 | `pokemon/binder.js`, `pokemon/binder.css` | The binder and the opened card |
-| `filter.js` | The buttons that show one year of films, or webtoons with one status |
+| `filter.js` | The buttons that show one year of films, or titles with one status |
 | `movies.js` | Switches between Watched and Watchlist on Movies |
 | `images/` | The photo of Brandon, logos, icons and sample pictures |
 | `og.png` | The preview image shown when someone shares a link |
@@ -45,7 +48,7 @@ This needs Node.js 22.7 or later.
 node --test
 ```
 
-The tests check that every page has the same header, that every link and picture points at a file, that every card has its details, that films from Letterboxd and webtoons from AniList are handled correctly, and that no photo holds a GPS location.
+The tests check that every page has the same header, that every link and picture points at a file, that every card has its details, that films from Letterboxd webtoons from AniList, and anime, K-dramas and shows are handled correctly, and that no photo holds a GPS location.
 
 ## Deploy
 
@@ -88,6 +91,23 @@ node scripts/update-movies.mjs
 ```
 
 Letterboxd shares only the newest entries, so the page keeps the older ones it already has. To remove one of those, delete its `<li>`. Reviews marked as spoilers show without their text.
+
+### An anime, K-drama or show
+
+Look up its ID by name on the `anime`, `kdramas` or `shows` page, then add it with a status of `watching`, `finished` or `dropped`:
+
+```sh
+node scripts/update-watched.mjs kdramas "goblin"
+node scripts/update-watched.mjs kdramas 16150 finished
+```
+
+You can add a rating from 0.5 to 5 stars, or 0 for none, and then a title of your own:
+
+```sh
+node scripts/update-watched.mjs kdramas 16150 finished 4.5 "Goblin"
+```
+
+Run it again with the same ID to change the status, rating or title. To remove one, delete its `<li>`. The `Watched` workflow in `.github/workflows/watched.yml` refreshes the posters once a day.
 
 ### A webtoon
 
@@ -136,6 +156,6 @@ node scripts/update-monkeytype.mjs
 
 The Fidelity and Fidelity Labs logos are trademarks of FMR LLC. The WashU shield is a trademark of Washington University in St. Louis. They are here only to name Brandon's employers and college.
 
-Movie posters load from Letterboxd, and webtoon covers from AniList.
+Movie posters load from Letterboxd, and webtoon and anime covers from AniList. K-drama and show details and posters come from [TVmaze](https://www.tvmaze.com), under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The Pokémon page is unofficial and not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Card pictures load from TCGdex and the [Pokémon TCG API](https://pokemontcg.io).

@@ -1026,6 +1026,11 @@ main[data-enhanced] .movies-panel > .films {
   line-height: 1.45;
 }
 
+.films:not(:has(li))::before {
+  content: "Nothing here yet.";
+  color: var(--quiet);
+}
+
 .films a {
   font-weight: 500;
   text-decoration-color: transparent;

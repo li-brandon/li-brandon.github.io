@@ -13,10 +13,10 @@ import { pathToFileURL } from "node:url";
 
 const PAGE = new URL("../webtoons/index.html", import.meta.url);
 const OPEN = '<ul class="films">\n';
-const ENTRY = / *<li data-id="(\d+)" data-group="[^"]*">\n *<a [^>]*>.*<\/span>(.*)<\/a>\n[\s\S]*?<\/li>\n/g;
+export const ENTRY = / *<li data-id="(\d+)" data-group="[^"]*">\n *<a [^>]*>.*<\/span>(.*)<\/a>\n[\s\S]*?<\/li>\n/g;
 const STATUS = { RELEASING: "Ongoing", FINISHED: "Completed", HIATUS: "Hiatus", CANCELLED: "Cancelled", NOT_YET_RELEASED: "Upcoming" };
 
-const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+export const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** One webtoon's part of the page. The title is HTML already. */
 function entry({ id, status, coverImage }, title) {
@@ -33,7 +33,7 @@ function entry({ id, status, coverImage }, title) {
 }
 
 /** A webtoon's part of the page with this many stars in place of any it had. */
-function withStars(text, stars) {
+export function withStars(text, stars) {
   const line = `        <span class="rating" style="--rating: ${stars}"><span class="sr">Rated ${stars} out of 5</span></span>\n`;
   return text.replace(/ *<span class="rating".*\n/, "").replace('<p class="seen">\n', (open) => open + (stars ? line : ""));
 }
@@ -64,9 +64,9 @@ export function add(html, webtoon, title) {
   return html.replace(OPEN, () => OPEN + entry(webtoon, escape(title)));
 }
 
-/** The webtoons on AniList that match, 50 at most. */
-async function anilist(filter) {
-  const query = `{ Page(perPage: 50) { media(${filter}, type: MANGA, format_not: NOVEL) {
+/** The titles of one kind on AniList that match, 50 at most. */
+export async function anilist(filter, kind = "type: MANGA, format_not: NOVEL") {
+  const query = `{ Page(perPage: 50) { media(${filter}, ${kind}) {
     id status title { english romaji } synonyms coverImage { extraLarge } } } }`;
   const response = await fetch("https://graphql.anilist.co", {
     method: "POST",
@@ -77,9 +77,9 @@ async function anilist(filter) {
   return (await response.json()).data.Page.media;
 }
 
-async function byIds(all) {
+export async function byIds(all, kind) {
   const found = [];
-  for (let i = 0; i < all.length; i += 50) found.push(...(await anilist(`id_in: ${JSON.stringify(all.slice(i, i + 50))}`)));
+  for (let i = 0; i < all.length; i += 50) found.push(...(await anilist(`id_in: ${JSON.stringify(all.slice(i, i + 50))}`, kind)));
   return found;
 }
 
