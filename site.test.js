@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { stamp } from "./scripts/stamp-styles.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 
@@ -35,6 +36,13 @@ test("every link and picture on the site points at a file", () => {
       const target = join(root, url.replace(/[#?].*/, ""));
       assert.ok(existsSync(url.endsWith("/") ? join(target, "index.html") : target), `${path} links to ${url}, which does not exist`);
     }
+  }
+});
+
+test("every page asks for the current stylesheets", () => {
+  for (const { path, html } of pages) {
+    assert.match(html, /href="\/style\.css\?v=\w{8}"/, `${path} has no hash on /style.css. Run: node scripts/stamp-styles.mjs`);
+    assert.ok(html === stamp(html), `${path} links to an old stylesheet. Run: node scripts/stamp-styles.mjs`);
   }
 });
 
