@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cleanIsbn, existingCovers, normalizeLibrary, parseCsv, update } from "./update-books.mjs";
+import {
+  cleanIsbn,
+  existingCovers,
+  goodreadsCoverFromHtml,
+  normalizeLibrary,
+  parseCsv,
+  refreshCovers,
+  update,
+} from "./update-books.mjs";
 
 const SHELL = `<main>
   <ul class="films books">
@@ -141,4 +149,68 @@ test("update escapes markup, renders stars and fallback covers, and caches cover
       ]),
     /Unusable cover/,
   );
+});
+
+test("goodreadsCoverFromHtml extracts and sizes Goodreads covers and rejects placeholders", () => {
+  assert.equal(
+    goodreadsCoverFromHtml(
+      '<meta property="og:image" content="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1762760756i/243774062.jpg"/>',
+    ),
+    "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1762760756i/243774062._SY600_.jpg",
+  );
+  assert.equal(
+    goodreadsCoverFromHtml(
+      '<meta content="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1559832581i/8117884._SX318_.jpg" property="og:image"/>',
+    ),
+    "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1559832581i/8117884._SY600_.jpg",
+  );
+  assert.equal(
+    goodreadsCoverFromHtml('<meta property="og:image" content="https://s.gr-assets.com/assets/nophoto/book/111x148.png"/>'),
+    null,
+  );
+  assert.equal(
+    goodreadsCoverFromHtml('<meta property="og:image" content="https://evil.example/cover.jpg"/>'),
+    null,
+  );
+});
+
+test("refreshCovers replaces fallback and Open Library covers while keeping other entries intact", () => {
+  const initial = update(SHELL, [
+    {
+      id: "243774062",
+      title: "Dungeon Crawler Carl",
+      author: "Tevagah",
+      link: "https://www.goodreads.com/book/show/243774062",
+      group: "Read",
+      rating: 5,
+      cover: null,
+    },
+    {
+      id: "8117884",
+      title: "Children of Dune",
+      author: "Frank Herbert",
+      link: "https://www.goodreads.com/book/show/8117884",
+      group: "Reading",
+      rating: 0,
+      cover: "https://covers.openlibrary.org/b/isbn/9781440630514-L.jpg",
+    },
+  ]);
+
+  const refreshed = refreshCovers(initial, [
+    {
+      id: "243774062",
+      cover: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1762760756i/243774062._SY600_.jpg",
+    },
+    {
+      id: "8117884",
+      cover: "https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1559832581i/8117884._SY600_.jpg",
+    },
+  ]);
+
+  assert.doesNotMatch(refreshed, /book-fallback/);
+  assert.doesNotMatch(refreshed, /covers\.openlibrary\.org/);
+  assert.match(refreshed, /243774062\._SY600_\.jpg/);
+  assert.match(refreshed, /8117884\._SY600_\.jpg/);
+  assert.match(refreshed, /<\/span>Dungeon Crawler Carl<\/a>/);
+  assert.match(refreshed, /<\/span>Children of Dune<\/a>/);
 });
