@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Movies, by Brandon Li</title>
-<meta name="description" content="Movies Brandon Li has watched, with ratings and short reviews.">
+<meta name="description" content="Movies Brandon Li has watched and wants to watch, with ratings and short reviews.">
 <link rel="canonical" href="https://li-brandon.github.io/movies/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://li-brandon.github.io/movies/">
 <meta property="og:title" content="Movies, by Brandon Li">
-<meta property="og:description" content="Movies Brandon Li has watched, with ratings and short reviews.">
+<meta property="og:description" content="Movies Brandon Li has watched and wants to watch, with ratings and short reviews.">
 <meta property="og:image" content="https://li-brandon.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
@@ -44,59 +44,368 @@
 <main>
   <div>
     <h1>Movies</h1>
-    <p class="quiet">What I've watched lately, from <a href="https://letterboxd.com/bli0706/">my Letterboxd</a>.</p>
-    <div id="filter" class="jump" role="group" aria-label="Year watched" hidden></div>
+    <p class="quiet">What I've watched and want to watch, from <a href="https://letterboxd.com/bli0706/">my Letterboxd</a>.</p>
+    <nav class="jump movies-jump" aria-label="Sections">
+      <a href="#watched">Watched</a>
+      <a href="#watchlist">Watchlist</a>
+    </nav>
+    <div class="movies-bar" hidden>
+      <div class="movies-tabs" role="tablist" aria-label="Movie lists" data-view="watched">
+        <button type="button" role="tab" id="tab-watched" aria-controls="panel-watched" data-view="watched" aria-selected="true">Watched <span class="tab-count"></span></button>
+        <button type="button" role="tab" id="tab-watchlist" aria-controls="panel-watchlist" data-view="watchlist" aria-selected="false" tabindex="-1">Watchlist <span class="tab-count"></span></button>
+      </div>
+      <div id="filter" class="jump" role="group" aria-label="Year watched" data-list="watched-list" hidden></div>
+    </div>
   </div>
 
-  <!-- scripts/update-movies.mjs fills this list from Letterboxd every day. -->
-  <ul class="films">
-    <li data-id="1655519812" data-watched="2026-12-25">
-      <a href="https://letterboxd.com/bli0706/film/sonic-the-hedgehog/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/3/8/6/6/0/8/386608-sonic-the-hedgehog-0-600-0-900-crop.jpg?v=a2e34150ce" width="600" height="900" alt="" loading="lazy"></span>Sonic the Hedgehog</a>
-      <p class="seen">
-        <span class="rating" style="--rating: 4"><span class="sr">Rated 4 out of 5</span></span>
-        <time datetime="2026-12-25"><span class="sr">Watched </span>Dec 25, 2026</time>
-      </p>
-    </li>
-    <li data-id="1655516838" data-watched="2026-12-25">
-      <a href="https://letterboxd.com/bli0706/film/jumanji-open-world/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/1/4/5/2/0/5/1145205-jumanji-open-world-0-600-0-900-crop.jpg?v=af212eb3b5" width="600" height="900" alt="" loading="lazy"></span>Jumanji: Open World</a>
-      <p class="seen">
-        <span class="rating" style="--rating: 3.5"><span class="sr">Rated 3.5 out of 5</span></span>
-        <time datetime="2026-12-25"><span class="sr">Watched </span>Dec 25, 2026</time>
-      </p>
-      <p class="review">It was fun but most of the movie was spent outside of the game rather than inside it.</p>
-    </li>
-    <li data-id="1644132176" data-watched="2026-12-20">
-      <a href="https://letterboxd.com/bli0706/film/dune-part-three/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/0/5/7/4/6/1/1057461-dune-part-three-0-600-0-900-crop.jpg?v=f577c5b9e7" width="600" height="900" alt="" loading="lazy"></span>Dune: Part Three</a>
-      <p class="seen">
-        <span class="rating" style="--rating: 4"><span class="sr">Rated 4 out of 5</span></span>
-        <time datetime="2026-12-20"><span class="sr">Watched </span>Dec 20, 2026</time>
-      </p>
-    </li>
-    <li data-id="1644131644" data-watched="2026-12-20">
-      <a href="https://letterboxd.com/bli0706/film/avengers-doomsday/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/9/0/3/8/8/9/903889-avengers-doomsday-0-600-0-900-crop.jpg?v=200498b411" width="600" height="900" alt="" loading="lazy"></span>Avengers: Doomsday</a>
-      <p class="seen">
-        <span class="rating" style="--rating: 4"><span class="sr">Rated 4 out of 5</span></span>
-        <time datetime="2026-12-20"><span class="sr">Watched </span>Dec 20, 2026</time>
-      </p>
-    </li>
-    <li data-id="1644132718" data-watched="2026-12-19">
-      <a href="https://letterboxd.com/bli0706/film/ray-gunn/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/8/4/4/9/1/6/844916-ray-gunn-0-600-0-900-crop.jpg?v=fa18cd163d" width="600" height="900" alt="" loading="lazy"></span>Ray Gunn</a>
-      <p class="seen">
-        <span class="rating" style="--rating: 4"><span class="sr">Rated 4 out of 5</span></span>
-        <time datetime="2026-12-19"><span class="sr">Watched </span>Dec 19, 2026</time>
-      </p>
-      <p class="review">Brad bird is the word</p>
-    </li>
-    <li data-id="1595198182" data-watched="2026-11-20">
-      <a href="https://letterboxd.com/bli0706/film/the-hunger-games-sunrise-on-the-reaping/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/1/8/2/6/9/2/1182692-the-hunger-games-sunrise-on-the-reaping-0-600-0-900-crop.jpg?v=91001efc76" width="600" height="900" alt="" loading="lazy"></span>The Hunger Games: Sunrise on the Reaping</a>
-      <p class="seen">
-        <span class="rating" style="--rating: 3"><span class="sr">Rated 3 out of 5</span></span>
-        <time datetime="2026-11-20"><span class="sr">Watched </span>Nov 20, 2026</time>
-      </p>
-    </li>
-  </ul>
+  <section id="panel-watched" class="movies-panel" aria-labelledby="watched">
+    <h2 id="watched">Watched</h2>
+    <!-- scripts/update-movies.mjs fills this list from Letterboxd every day. -->
+    <ul class="films" id="watched-list">
+      <li data-id="1655519812" data-watched="2026-12-25">
+        <a href="https://letterboxd.com/bli0706/film/sonic-the-hedgehog/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/3/8/6/6/0/8/386608-sonic-the-hedgehog-0-600-0-900-crop.jpg?v=a2e34150ce" width="600" height="900" alt="" loading="lazy"></span>Sonic the Hedgehog</a>
+        <p class="seen">
+          <span class="rating" style="--rating: 4"><span class="sr">Rated 4 out of 5</span></span>
+          <time datetime="2026-12-25"><span class="sr">Watched </span>Dec 25, 2026</time>
+        </p>
+      </li>
+      <li data-id="1655516838" data-watched="2026-12-25">
+        <a href="https://letterboxd.com/bli0706/film/jumanji-open-world/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/1/4/5/2/0/5/1145205-jumanji-open-world-0-600-0-900-crop.jpg?v=af212eb3b5" width="600" height="900" alt="" loading="lazy"></span>Jumanji: Open World</a>
+        <p class="seen">
+          <span class="rating" style="--rating: 3.5"><span class="sr">Rated 3.5 out of 5</span></span>
+          <time datetime="2026-12-25"><span class="sr">Watched </span>Dec 25, 2026</time>
+        </p>
+        <p class="review">It was fun but most of the movie was spent outside of the game rather than inside it.</p>
+      </li>
+      <li data-id="1644132176" data-watched="2026-12-20">
+        <a href="https://letterboxd.com/bli0706/film/dune-part-three/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/0/5/7/4/6/1/1057461-dune-part-three-0-600-0-900-crop.jpg?v=f577c5b9e7" width="600" height="900" alt="" loading="lazy"></span>Dune: Part Three</a>
+        <p class="seen">
+          <span class="rating" style="--rating: 4"><span class="sr">Rated 4 out of 5</span></span>
+          <time datetime="2026-12-20"><span class="sr">Watched </span>Dec 20, 2026</time>
+        </p>
+      </li>
+      <li data-id="1644131644" data-watched="2026-12-20">
+        <a href="https://letterboxd.com/bli0706/film/avengers-doomsday/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/9/0/3/8/8/9/903889-avengers-doomsday-0-600-0-900-crop.jpg?v=200498b411" width="600" height="900" alt="" loading="lazy"></span>Avengers: Doomsday</a>
+        <p class="seen">
+          <span class="rating" style="--rating: 4"><span class="sr">Rated 4 out of 5</span></span>
+          <time datetime="2026-12-20"><span class="sr">Watched </span>Dec 20, 2026</time>
+        </p>
+      </li>
+      <li data-id="1644132718" data-watched="2026-12-19">
+        <a href="https://letterboxd.com/bli0706/film/ray-gunn/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/8/4/4/9/1/6/844916-ray-gunn-0-600-0-900-crop.jpg?v=fa18cd163d" width="600" height="900" alt="" loading="lazy"></span>Ray Gunn</a>
+        <p class="seen">
+          <span class="rating" style="--rating: 4"><span class="sr">Rated 4 out of 5</span></span>
+          <time datetime="2026-12-19"><span class="sr">Watched </span>Dec 19, 2026</time>
+        </p>
+        <p class="review">Brad bird is the word</p>
+      </li>
+      <li data-id="1595198182" data-watched="2026-11-20">
+        <a href="https://letterboxd.com/bli0706/film/the-hunger-games-sunrise-on-the-reaping/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/1/8/2/6/9/2/1182692-the-hunger-games-sunrise-on-the-reaping-0-600-0-900-crop.jpg?v=91001efc76" width="600" height="900" alt="" loading="lazy"></span>The Hunger Games: Sunrise on the Reaping</a>
+        <p class="seen">
+          <span class="rating" style="--rating: 3"><span class="sr">Rated 3 out of 5</span></span>
+          <time datetime="2026-11-20"><span class="sr">Watched </span>Nov 20, 2026</time>
+        </p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="panel-watchlist" class="movies-panel" aria-labelledby="watchlist">
+    <h2 id="watchlist">Watchlist</h2>
+    <!-- scripts/update-movies.mjs fills this list from Letterboxd every day. -->
+    <ul class="films" id="watchlist-list">
+      <li data-id="1040290">
+        <a href="https://letterboxd.com/film/street-fighter-2026/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/0/4/0/2/9/0/1040290-street-fighter-2026-0-600-0-900-crop.jpg?v=7744b37c" width="600" height="900" alt="" loading="lazy"></span>Street Fighter</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="787849">
+        <a href="https://letterboxd.com/film/peaky-blinders-the-immortal-man/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/7/8/7/8/4/9/787849-peaky-blinders-the-immortal-man-0-600-0-900-crop.jpg?v=564ba311" width="600" height="900" alt="" loading="lazy"></span>Peaky Blinders: The Immortal Man</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="1234865">
+        <a href="https://letterboxd.com/film/karoshi-2027/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/2/3/4/8/6/5/1234865-karoshi-2027-0-600-0-900-crop.jpg?v=d855a1fb" width="600" height="900" alt="" loading="lazy"></span>Karōshi</a>
+        <p class="seen">
+          <span class="quiet year">2027</span>
+        </p>
+      </li>
+      <li data-id="1267050">
+        <a href="https://letterboxd.com/film/paper-tiger-2026/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/2/6/7/0/5/0/1267050-paper-tiger-2026-0-600-0-900-crop.jpg?v=85cd2058" width="600" height="900" alt="" loading="lazy"></span>Paper Tiger</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="1285002">
+        <a href="https://letterboxd.com/film/sonic-the-hedgehog-4/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/2/8/5/0/0/2/1285002-sonic-the-hedgehog-4-0-600-0-900-crop.jpg?v=0e2a1bf4" width="600" height="900" alt="" loading="lazy"></span>Sonic the Hedgehog 4</a>
+        <p class="seen">
+          <span class="quiet year">2027</span>
+        </p>
+      </li>
+      <li data-id="844148">
+        <a href="https://letterboxd.com/film/sonic-the-hedgehog-3/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/8/4/4/1/4/8/844148-sonic-the-hedgehog-3-0-600-0-900-crop.jpg?v=f0d64a59" width="600" height="900" alt="" loading="lazy"></span>Sonic the Hedgehog 3</a>
+        <p class="seen">
+          <span class="quiet year">2024</span>
+        </p>
+      </li>
+      <li data-id="600103">
+        <a href="https://letterboxd.com/film/sonic-the-hedgehog-2/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/6/0/0/1/0/3/600103-sonic-the-hedgehog-2-0-600-0-900-crop.jpg?v=a20eed82" width="600" height="900" alt="" loading="lazy"></span>Sonic the Hedgehog 2</a>
+        <p class="seen">
+          <span class="quiet year">2022</span>
+        </p>
+      </li>
+      <li data-id="1373907">
+        <a href="https://letterboxd.com/film/gatto/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/3/7/3/9/0/7/1373907-gatto-0-600-0-900-crop.jpg?v=3b1fe11f" width="600" height="900" alt="" loading="lazy"></span>Gatto</a>
+        <p class="seen">
+          <span class="quiet year">2027</span>
+        </p>
+      </li>
+      <li data-id="1064189">
+        <a href="https://letterboxd.com/film/the-legend-of-zelda/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/0/6/4/1/8/9/1064189-the-legend-of-zelda-0-600-0-900-crop.jpg?v=10f701bd" width="600" height="900" alt="" loading="lazy"></span>The Legend of Zelda</a>
+        <p class="seen">
+          <span class="quiet year">2027</span>
+        </p>
+      </li>
+      <li data-id="27722">
+        <a href="https://letterboxd.com/film/x2/"><span class="photo"><img src="https://a.ltrbxd.com/resized/sm/upload/lt/cd/xz/vb/xmen2-poster-0-600-0-900-crop.jpg?v=141895ae80" width="600" height="900" alt="" loading="lazy"></span>X2</a>
+        <p class="seen">
+          <span class="quiet year">2003</span>
+        </p>
+      </li>
+      <li data-id="27713">
+        <a href="https://letterboxd.com/film/x-men-the-last-stand/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/2/7/7/1/3/27713-x-men-the-last-stand-0-600-0-900-crop.jpg?v=46d08377" width="600" height="900" alt="" loading="lazy"></span>X-Men: The Last Stand</a>
+        <p class="seen">
+          <span class="quiet year">2006</span>
+        </p>
+      </li>
+      <li data-id="99507">
+        <a href="https://letterboxd.com/film/x-men-days-of-future-past/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/9/9/5/0/7/99507-x-men-days-of-future-past-0-600-0-900-crop.jpg?v=71431438" width="600" height="900" alt="" loading="lazy"></span>X-Men: Days of Future Past</a>
+        <p class="seen">
+          <span class="quiet year">2014</span>
+        </p>
+      </li>
+      <li data-id="27723">
+        <a href="https://letterboxd.com/film/x-men/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/2/7/7/2/3/27723-x-men-0-600-0-900-crop.jpg?v=6f5d384f" width="600" height="900" alt="" loading="lazy"></span>X-Men</a>
+        <p class="seen">
+          <span class="quiet year">2000</span>
+        </p>
+      </li>
+      <li data-id="903890">
+        <a href="https://letterboxd.com/film/avengers-secret-wars/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/9/0/3/8/9/0/903890-avengers-secret-wars-0-600-0-900-crop.jpg?v=56918223" width="600" height="900" alt="" loading="lazy"></span>Avengers: Secret Wars</a>
+        <p class="seen">
+          <span class="quiet year">2027</span>
+        </p>
+      </li>
+      <li data-id="27730">
+        <a href="https://letterboxd.com/film/blade/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/2/7/7/3/0/27730-blade-0-600-0-900-crop.jpg?v=45a5fa67" width="600" height="900" alt="" loading="lazy"></span>Blade</a>
+        <p class="seen">
+          <span class="quiet year">1998</span>
+        </p>
+      </li>
+      <li data-id="51965">
+        <a href="https://letterboxd.com/film/raiders-of-the-lost-ark/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/5/1/9/6/5/51965-raiders-of-the-lost-ark-0-600-0-900-crop.jpg?v=cc18fbbc" width="600" height="900" alt="" loading="lazy"></span>Raiders of the Lost Ark</a>
+        <p class="seen">
+          <span class="quiet year">1981</span>
+        </p>
+      </li>
+      <li data-id="45063">
+        <a href="https://letterboxd.com/film/bloodsport/"><span class="photo"><img src="https://a.ltrbxd.com/resized/sm/upload/e4/j9/y0/49/E4d48dFICxN1tcGywt1p5zBHYJ-0-600-0-900-crop.jpg?v=c24e535879" width="600" height="900" alt="" loading="lazy"></span>Bloodsport</a>
+        <p class="seen">
+          <span class="quiet year">1988</span>
+        </p>
+      </li>
+      <li data-id="147597">
+        <a href="https://letterboxd.com/film/spectre-2015/"><span class="photo"><img src="https://a.ltrbxd.com/resized/sm/upload/z4/ic/gk/3h/1o9prR1gAZdF9KpxH4qneJ3Rglf-0-600-0-900-crop.jpg?v=bee769afd4" width="600" height="900" alt="" loading="lazy"></span>Spectre</a>
+        <p class="seen">
+          <span class="quiet year">2015</span>
+        </p>
+      </li>
+      <li data-id="26779">
+        <a href="https://letterboxd.com/film/skyfall/"><span class="photo"><img src="https://a.ltrbxd.com/resized/sm/upload/5j/ag/wy/k3/bwCC7klDpDcVtEXDK74vDzXLyeF-0-600-0-900-crop.jpg?v=3241094b0a" width="600" height="900" alt="" loading="lazy"></span>Skyfall</a>
+        <p class="seen">
+          <span class="quiet year">2012</span>
+        </p>
+      </li>
+      <li data-id="45918">
+        <a href="https://letterboxd.com/film/quantum-of-solace/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/4/5/9/1/8/45918-quantum-of-solace-0-600-0-900-crop.jpg?v=f9f7ea45" width="600" height="900" alt="" loading="lazy"></span>Quantum of Solace</a>
+        <p class="seen">
+          <span class="quiet year">2008</span>
+        </p>
+      </li>
+      <li data-id="27809">
+        <a href="https://letterboxd.com/film/casino-royale-2006/"><span class="photo"><img src="https://a.ltrbxd.com/resized/sm/upload/qb/if/j8/jr/zlWBxz2pTA9p45kUTrI8AQiKrHm-0-600-0-900-crop.jpg?v=c06add9fe8" width="600" height="900" alt="" loading="lazy"></span>Casino Royale</a>
+        <p class="seen">
+          <span class="quiet year">2006</span>
+        </p>
+      </li>
+      <li data-id="305964">
+        <a href="https://letterboxd.com/film/no-time-to-die-2021/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/3/0/5/9/6/4/305964-no-time-to-die-0-600-0-900-crop.jpg?v=4651ce5b05" width="600" height="900" alt="" loading="lazy"></span>No Time to Die</a>
+        <p class="seen">
+          <span class="quiet year">2021</span>
+        </p>
+      </li>
+      <li data-id="1334339">
+        <a href="https://letterboxd.com/film/the-further-mis-adventures-of-cliff-booth/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/3/3/4/3/3/9/1334339-the-further-mis-adventures-of-cliff-booth-0-600-0-900-crop.jpg?v=3d08e553" width="600" height="900" alt="" loading="lazy"></span>The Further Mis-Adventures of Cliff Booth</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="101990">
+        <a href="https://letterboxd.com/film/the-hunger-games-mockingjay-part-2/"><span class="photo"><img src="https://a.ltrbxd.com/resized/sm/upload/tq/6c/uw/7r/nN4cEJMHJHbJBsp3vvvhtNWLGqg-0-600-0-900-crop.jpg?v=2b65a152e1" width="600" height="900" alt="" loading="lazy"></span>The Hunger Games: Mockingjay – Part 2</a>
+        <p class="seen">
+          <span class="quiet year">2015</span>
+        </p>
+      </li>
+      <li data-id="101991">
+        <a href="https://letterboxd.com/film/the-hunger-games-mockingjay-part-1/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/0/1/9/9/1/101991-the-hunger-games-mockingjay-part-1-0-600-0-900-crop.jpg?v=a80890bc" width="600" height="900" alt="" loading="lazy"></span>The Hunger Games: Mockingjay – Part 1</a>
+        <p class="seen">
+          <span class="quiet year">2014</span>
+        </p>
+      </li>
+      <li data-id="82488">
+        <a href="https://letterboxd.com/film/the-hunger-games-catching-fire/"><span class="photo"><img src="https://a.ltrbxd.com/resized/sm/upload/0a/6m/bl/rt/esWEsDI83IYqUBGSN69hb4A1Vfu-0-600-0-900-crop.jpg?v=a9ecd05d8f" width="600" height="900" alt="" loading="lazy"></span>The Hunger Games: Catching Fire</a>
+        <p class="seen">
+          <span class="quiet year">2013</span>
+        </p>
+      </li>
+      <li data-id="1308629">
+        <a href="https://letterboxd.com/film/star-wars-clone-wars-2003/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/3/0/8/6/2/9/1308629-star-wars-clone-wars-2003-0-600-0-900-crop.jpg?v=47227a00" width="600" height="900" alt="" loading="lazy"></span>Star Wars: Clone Wars</a>
+        <p class="seen">
+          <span class="quiet year">2003</span>
+        </p>
+      </li>
+      <li data-id="258128">
+        <a href="https://letterboxd.com/film/rogue-one-a-star-wars-story/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/2/5/8/1/2/8/258128-rogue-one-a-star-wars-story-0-600-0-900-crop.jpg?v=b32e08a1" width="600" height="900" alt="" loading="lazy"></span>Rogue One: A Star Wars Story</a>
+        <p class="seen">
+          <span class="quiet year">2016</span>
+        </p>
+      </li>
+      <li data-id="1164154">
+        <a href="https://letterboxd.com/film/the-furious/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/1/6/4/1/5/4/1164154-the-furious-0-600-0-900-crop.jpg?v=291506a8" width="600" height="900" alt="" loading="lazy"></span>The Furious</a>
+        <p class="seen">
+          <span class="quiet year">2025</span>
+        </p>
+      </li>
+      <li data-id="717126">
+        <a href="https://letterboxd.com/film/the-ministry-of-ungentlemanly-warfare/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/7/1/7/1/2/6/717126-the-ministry-of-ungentlemanly-warfare-0-600-0-900-crop.jpg?v=755a6f90" width="600" height="900" alt="" loading="lazy"></span>The Ministry of Ungentlemanly Warfare</a>
+        <p class="seen">
+          <span class="quiet year">2024</span>
+        </p>
+      </li>
+      <li data-id="1207554">
+        <a href="https://letterboxd.com/film/incredibles-3/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/2/0/7/5/5/4/1207554-incredibles-3-0-600-0-900-crop.jpg?v=cdac4e63" width="600" height="900" alt="" loading="lazy"></span>Incredibles 3</a>
+        <p class="seen">
+          <span class="quiet year">2028</span>
+        </p>
+      </li>
+      <li data-id="1116600">
+        <a href="https://letterboxd.com/film/sinners-2025/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/1/1/6/6/0/0/1116600-sinners-2025-0-600-0-900-crop.jpg?v=bf5bb5c3" width="600" height="900" alt="" loading="lazy"></span>Sinners</a>
+        <p class="seen">
+          <span class="quiet year">2025</span>
+        </p>
+      </li>
+      <li data-id="957050">
+        <a href="https://letterboxd.com/film/superman-2025/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/9/5/7/0/5/0/957050-superman-2025-0-600-0-900-crop.jpg?v=cc347952" width="600" height="900" alt="" loading="lazy"></span>Superman</a>
+        <p class="seen">
+          <span class="quiet year">2025</span>
+        </p>
+      </li>
+      <li data-id="954663">
+        <a href="https://letterboxd.com/film/hope-2026/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/9/5/4/6/6/3/954663-hope-2026-0-600-0-900-crop.jpg?v=d8454809" width="600" height="900" alt="" loading="lazy"></span>Hope</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="1301622">
+        <a href="https://letterboxd.com/film/werwulf/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/3/0/1/6/2/2/1301622-werwulf-0-600-0-900-crop.jpg?v=6c3774fb" width="600" height="900" alt="" loading="lazy"></span>Werwulf</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="802632">
+        <a href="https://letterboxd.com/film/wild-horse-nine/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/8/0/2/6/3/2/802632-wild-horse-nine-0-600-0-900-crop.jpg?v=f0a6079e" width="600" height="900" alt="" loading="lazy"></span>Wild Horse Nine</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="882432">
+        <a href="https://letterboxd.com/film/avatar-aang-the-last-airbender/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/8/8/2/4/3/2/882432-avatar-aang-the-last-airbender-0-600-0-900-crop.jpg?v=2cc1b7dc" width="600" height="900" alt="" loading="lazy"></span>Avatar Aang: The Last Airbender</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="611288">
+        <a href="https://letterboxd.com/film/project-hail-mary/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/6/1/1/2/8/8/611288-project-hail-mary-0-600-0-900-crop.jpg?v=02675a52" width="600" height="900" alt="" loading="lazy"></span>Project Hail Mary</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="841103">
+        <a href="https://letterboxd.com/film/michael-2026/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/8/4/1/1/0/3/841103-michael-2026-0-600-0-900-crop.jpg?v=f648f09c" width="600" height="900" alt="" loading="lazy"></span>Michael</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="1315216">
+        <a href="https://letterboxd.com/film/your-mother-your-mother-your-mother/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/3/1/5/2/1/6/1315216-your-mother-your-mother-your-mother-0-600-0-900-crop.jpg?v=b7268070" width="600" height="900" alt="" loading="lazy"></span>Your Mother Your Mother Your Mother</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="265946">
+        <a href="https://letterboxd.com/film/coin-locker-girl/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/2/6/5/9/4/6/265946-coin-locker-girl-0-600-0-900-crop.jpg?v=a5b361a5" width="600" height="900" alt="" loading="lazy"></span>Coin Locker Girl</a>
+        <p class="seen">
+          <span class="quiet year">2015</span>
+        </p>
+      </li>
+      <li data-id="1147468">
+        <a href="https://letterboxd.com/film/heart-of-the-beast-2026/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/1/4/7/4/6/8/1147468-heart-of-the-beast-2026-0-600-0-900-crop.jpg?v=de3a496e" width="600" height="900" alt="" loading="lazy"></span>Heart of the Beast</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="1262019">
+        <a href="https://letterboxd.com/film/primetime-2026/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/2/6/2/0/1/9/1262019-primetime-2026-0-600-0-900-crop.jpg?v=97205c9a" width="600" height="900" alt="" loading="lazy"></span>Primetime</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="1440769">
+        <a href="https://letterboxd.com/film/v-2026/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/4/4/0/7/6/9/1440769-v-2026-0-600-0-900-crop.jpg?v=540eb1db" width="600" height="900" alt="" loading="lazy"></span>V</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="1457212">
+        <a href="https://letterboxd.com/film/chiikawa-the-movie-the-secret-of-the-mermaid/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/4/5/7/2/1/2/1457212-chiikawa-the-movie-the-secret-of-the-mermaid-0-600-0-900-crop.jpg?v=5a335b35" width="600" height="900" alt="" loading="lazy"></span>Chiikawa the Movie: The Secret of the Mermaid Island</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="709460">
+        <a href="https://letterboxd.com/film/wildwood-2026/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/7/0/9/4/6/0/709460-wildwood-2026-0-600-0-900-crop.jpg?v=a8c64762" width="600" height="900" alt="" loading="lazy"></span>Wildwood</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="1284636">
+        <a href="https://letterboxd.com/film/clayface/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/2/8/4/6/3/6/1284636-clayface-0-600-0-900-crop.jpg?v=f582842c" width="600" height="900" alt="" loading="lazy"></span>Clayface</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+      <li data-id="1266204">
+        <a href="https://letterboxd.com/film/tom-clancys-jack-ryan-ghost-war/"><span class="photo"><img src="https://a.ltrbxd.com/resized/film-poster/1/2/6/6/2/0/4/1266204-tom-clancys-jack-ryan-ghost-war-0-600-0-900-crop.jpg?v=8f153cf4" width="600" height="900" alt="" loading="lazy"></span>Tom Clancy's Jack Ryan: Ghost War</a>
+        <p class="seen">
+          <span class="quiet year">2026</span>
+        </p>
+      </li>
+    </ul>
+  </section>
 </main>
 
 <script type="module" src="/filter.js"></script>
+<script type="module" src="/movies.js"></script>
 </body>
 </html>

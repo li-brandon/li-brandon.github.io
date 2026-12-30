@@ -10,7 +10,7 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 | Blog | `blog/index.html` | The list of posts. Each post is a folder next to it |
 | Travel | `travel/index.html` | Trips, each with notes and photos |
 | Restaurants | `restaurants/index.html` | Reviews, grouped by city |
-| Movies | `movies/index.html` | Films from Letterboxd, updated every day |
+| Movies | `movies/index.html` | Films and watchlist from Letterboxd, updated every day |
 | Webtoons | `webtoons/index.html` | Webtoons Brandon is reading, with a status from AniList that updates every day |
 | Pokémon | `pokemon/index.html` | A binder of cards, read from `pokemon/cards.json` |
 
@@ -25,6 +25,7 @@ Shared files:
 | `lightbox.js` | Opens a photo over the page, on Travel and Restaurants |
 | `pokemon/binder.js`, `pokemon/binder.css` | The binder and the opened card |
 | `filter.js` | The buttons that show one year of films, or webtoons with one status |
+| `movies.js` | Switches between Watched and Watchlist on Movies |
 | `images/` | The photo of Brandon, logos, icons and sample pictures |
 | `og.png` | The preview image shown when someone shares a link |
 
@@ -80,7 +81,7 @@ Export photos as JPEG, about 1600 pixels on the long side, **without location de
 
 ### A movie
 
-Log it on [Letterboxd](https://letterboxd.com/bli0706/). The `Movies` workflow in `.github/workflows/movies.yml` copies new entries into `movies/index.html` once a day. To update sooner, run the workflow from the Actions tab, or run this and push the change:
+Log it or add it to your watchlist on [Letterboxd](https://letterboxd.com/bli0706/). The `Movies` workflow in `.github/workflows/movies.yml` copies new watched entries and your current watchlist into `movies/index.html` once a day. To update sooner, run the workflow from the Actions tab, or run this and push the change:
 
 ```sh
 node scripts/update-movies.mjs
