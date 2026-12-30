@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { formatBreakdown, formatDuration, formatTopPercent, pickBest, summarizeProfile } from "../monkeytype.js";
-import { update } from "./update-monkeytype.mjs";
+import { update, updateBest } from "./update-monkeytype.mjs";
 
 const samplePayload = () => ({
   message: "Profile retrieved",
@@ -33,9 +33,6 @@ const samplePayload = () => ({
 });
 
 const page = `<main>
-  <p class="quiet">
-    <span id="status" role="status" data-best="150">I type up to 150 words per minute.</span>
-  </p>
   <section aria-labelledby="typing">
     <h2 id="typing">Typing</h2>
     <!-- scripts/update-monkeytype.mjs fills this widget from Monkeytype every day. -->
@@ -71,9 +68,8 @@ test("formatting helpers handle duration, leaderboard percentiles, and UTC dates
   assert.equal(detail.meta, "Rank #8,887 of 552,013 (Top 1.6%) · Jan 17, 2026");
 });
 
-test("update renders the widget, syncs the hero best speed, and is idempotent", () => {
+test("update renders the widget and is idempotent", () => {
   const first = update(page, samplePayload());
-  assert.ok(first.includes('data-best="175">I type up to 175 words per minute.</span>'));
   assert.ok(first.includes('src="https://cdn.discordapp.com/avatars/131947649061486592/0db0b254ee99ff0c4c58844ae9c95ca7.png?size=128"'));
   assert.ok(first.includes('<strong class="mt-wpm">175</strong>'));
   assert.ok(first.includes('<strong class="mt-wpm">204</strong>'));
@@ -81,6 +77,12 @@ test("update renders the widget, syncs the hero best speed, and is idempotent", 
   assert.ok(first.includes("1,383 tests · 5h 20m typed · 34-day best streak"));
   assert.ok(first.includes("Apple Magic Keyboard (Touch ID)"));
   assert.equal(update(first, samplePayload()), first);
+});
+
+test("updateBest syncs the best speed on the home page", () => {
+  const home = '<span id="status" role="status" data-best="150">I type up to 150 words per minute.</span>';
+  assert.equal(updateBest(home, samplePayload()), home.replaceAll("150", "175"));
+  assert.throws(() => updateBest("<main></main>", samplePayload()), /no typing record/);
 });
 
 test("nothing from the API can inject markup, and broken payloads are refused", () => {

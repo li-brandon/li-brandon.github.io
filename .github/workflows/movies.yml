@@ -15,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: node scripts/update-movies.mjs
+      - run: node scripts/update-covers.mjs
       - run: node --test
       - name: Publish if there is something new
         env:
