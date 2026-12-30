@@ -21,7 +21,7 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 | Webtoons | `webtoons/index.html` | Webtoons Brandon is reading, with a status from AniList that updates every day |
 | Pokémon | `pokemon/index.html` | A binder of cards, read from `pokemon/cards.json` |
 
-Blog, Travel and Restaurants hold only sample content, so nothing links to them yet. When one has a real entry, remove its samples and link to it: Blog in the header of every page, Travel and Restaurants in `hobbies/index.html`, below the list that the script fills.
+Blog and Restaurants hold only sample content, so nothing links to them yet. When one has a real entry, remove its samples and link to it: Blog in the header of every page, Restaurants in `hobbies/index.html`, next to Travel, below the list that the script fills.
 
 Shared files:
 
@@ -96,6 +96,7 @@ The daily workflows run it for you. `node --test` fails if you forget.
 1. Make a folder for its photos, such as `travel/kyoto-2027/`.
 2. Copy an `<article>` in `travel/index.html` and change its name, dates and notes.
 3. Point each photo's `href` and `src` at a file in the folder, and describe the photo in `alt`. The description also shows under the opened photo.
+4. Update the number of trips on the Travel line in `hobbies/index.html`.
 
 ### A restaurant review
 
