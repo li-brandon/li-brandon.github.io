@@ -10,6 +10,14 @@
     // Storage is blocked, so the page follows the device.
   }
 
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    const analytics = document.createElement("script");
+    analytics.dataset.goatcounter = "https://bli0706.goatcounter.com/count";
+    analytics.async = true;
+    analytics.src = "https://gc.zgo.at/count.js";
+    document.head.append(analytics);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.getElementById("theme");
     button.hidden = false;
