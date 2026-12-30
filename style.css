@@ -360,8 +360,16 @@ ul {
   grid-area: 2 / 2 / auto / -1;
 }
 
+/* The job title or degree stands out from the description under it. */
+.rows.stacked p:first-of-type {
+  color: var(--text);
+}
+
 .rows.stacked p + p {
   grid-row: 3;
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 @media (max-width: 38rem) {
