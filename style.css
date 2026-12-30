@@ -66,7 +66,8 @@ body {
 }
 
 .site,
-main {
+main,
+.site-foot {
   max-width: 38rem;
   margin-inline: auto;
 }
@@ -1206,6 +1207,16 @@ main[data-enhanced] .movies-panel > .films {
 
 :is(.lightbox, .viewer) :focus-visible {
   outline-color: #fff;
+}
+
+/* Subtle footer on the home page */
+
+.site-foot {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
