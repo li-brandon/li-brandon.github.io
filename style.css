@@ -923,6 +923,91 @@ ul {
 
 /* Movies and webtoons */
 
+.movies-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.movies-bar #filter {
+  margin-top: 0;
+}
+
+.movies-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0.1875rem;
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--text) 7%, var(--bg));
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.movies-tabs::before {
+  content: "";
+  position: absolute;
+  inset: 0.1875rem auto 0.1875rem 0.1875rem;
+  width: calc(50% - 0.1875rem);
+  border-radius: 0.42rem;
+  background: var(--bg);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 10%, transparent);
+  transition: transform 0.24s var(--move);
+}
+
+.movies-tabs[data-view="watchlist"]::before {
+  transform: translateX(100%);
+}
+
+.movies-tabs button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0 0.85rem;
+  border-radius: 0.42rem;
+  color: var(--quiet);
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.movies-tabs button:hover,
+.movies-tabs [aria-selected="true"] {
+  color: var(--text);
+}
+
+.tab-count {
+  color: var(--quiet);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.movies-panel > .films {
+  padding-top: 1.5rem;
+}
+
+main[data-enhanced] .movies-jump,
+main[data-enhanced] .movies-panel > h2 {
+  display: none;
+}
+
+main[data-enhanced] .movies-panel > .films {
+  padding-top: 0;
+}
+
+@media (pointer: coarse) {
+  .movies-tabs button {
+    min-height: 2.25rem;
+  }
+}
+
 #filter button {
   padding-block: 0.4rem;
   color: var(--quiet);
@@ -966,12 +1051,16 @@ ul {
   margin: 0;
 }
 
-.films time {
-  margin-left: auto;
+.films time,
+.films .year {
   color: var(--quiet);
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.films time {
+  margin-left: auto;
 }
 
 /* No room for the stars and the date side by side. */
@@ -1122,6 +1211,8 @@ ul {
   .pill,
   .mt-tabs::before,
   .mt-tabs button,
+  .movies-tabs::before,
+  .movies-tabs button,
   .mt-pick,
   .mt-bar::after,
   .mt-sample i::after {

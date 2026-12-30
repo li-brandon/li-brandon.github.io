@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { films, update } from "./update-movies.mjs";
+import {
+  candidatePoster,
+  existingWatchlistPosters,
+  filmPoster,
+  films,
+  update,
+  updateWatchlist,
+  watchlistPage,
+} from "./update-movies.mjs";
 
 const item = (id, { title = "Film", watched = "2026-12-01", rating = "3.5", kind = "watch", words = "Watched on Tuesday." } = {}) => `<item>
   <link>https://letterboxd.com/bli0706/film/film/</link> <guid isPermaLink="false">letterboxd-${kind}-${id}</guid>
@@ -8,6 +16,7 @@ const item = (id, { title = "Film", watched = "2026-12-01", rating = "3.5", kind
   ${rating && `<letterboxd:memberRating>${rating}</letterboxd:memberRating>`}
   <description><![CDATA[ <p><img src="https://a.ltrbxd.com/resized/a-0-600-0-900-crop.jpg?v=1"/></p> <p>${words}</p> ]]></description> </item>`;
 const page = '<ul class="films">\n  </ul>';
+const fullPage = '<ul class="films" id="watched-list">\n    </ul>\n<ul class="films" id="watchlist-list">\n    </ul>';
 const ids = (html) => [...html.matchAll(/data-id="(\d+)"/g)].map(([, id]) => Number(id));
 
 test("a review shows its words, and a plain entry or a spoiler does not", () => {
@@ -46,4 +55,78 @@ test("the date watched is the same day in every time zone, and can be missing", 
 
 test("an empty feed leaves the page alone", () => {
   assert.throws(() => update(page, "<rss></rss>"), /no films/);
+});
+
+test("watchlistPage parses films, years, apostrophes and next page links", () => {
+  const markup = `
+    <li class="griditem">
+      <div class="react-component" data-item-name="Tom Clancy&#039;s Jack Ryan (2026)" data-item-slug="jack-ryan" data-item-link="/film/jack-ryan/" data-resolvable-poster-path='{&quot;postered&quot;:{&quot;uid&quot;:&quot;film:1266204&quot;},&quot;hasDefaultPoster&quot;:true,&quot;cacheBustingKey&quot;:&quot;abcd1234&quot;}'></div>
+    </li>
+    <li class="griditem">
+      <div class="react-component" data-item-name="Untitled Film" data-item-slug="untitled" data-item-link="/film/untitled/" data-resolvable-poster-path='{&quot;postered&quot;:{&quot;uid&quot;:&quot;film:42&quot;},&quot;hasDefaultPoster&quot;:false}'></div>
+    </li>
+    <div class="paginate-nextprev"><a class="next" href="/bli0706/watchlist/page/2/">Older</a></div>
+  `;
+  const parsed = watchlistPage(markup);
+  assert.equal(parsed.next, "/bli0706/watchlist/page/2/");
+  assert.deepEqual(parsed.items, [
+    {
+      id: 1266204,
+      slug: "jack-ryan",
+      title: "Tom Clancy's Jack Ryan",
+      year: "2026",
+      link: "https://letterboxd.com/film/jack-ryan/",
+      cacheKey: "abcd1234",
+      hasDefaultPoster: true,
+    },
+    {
+      id: 42,
+      slug: "untitled",
+      title: "Untitled Film",
+      year: "",
+      link: "https://letterboxd.com/film/untitled/",
+      cacheKey: "",
+      hasDefaultPoster: false,
+    },
+  ]);
+  assert.equal(
+    candidatePoster(parsed.items[0]),
+    "https://a.ltrbxd.com/resized/film-poster/1/2/6/6/2/0/4/1266204-jack-ryan-0-600-0-900-crop.jpg?v=abcd1234",
+  );
+});
+
+test("filmPoster reads the poster URL from JSON-LD and ignores untrusted hosts", () => {
+  const valid = '<script type="application/ld+json">{"image":"https://a.ltrbxd.com/resized/sm/upload/lt/cd/x2-0-600-0-900-crop.jpg?v=141895ae80"}</script>';
+  const bad = '<script type="application/ld+json">{"image":"https://evil.example/a.jpg"}</script>';
+  assert.equal(filmPoster(valid), "https://a.ltrbxd.com/resized/sm/upload/lt/cd/x2-0-600-0-900-crop.jpg?v=141895ae80");
+  assert.equal(filmPoster(bad), "");
+});
+
+test("updateWatchlist renders watchlist items safely, caches posters, and leaves watched films untouched", () => {
+  const watchlist = [
+    {
+      id: 1040290,
+      title: 'Street Fighter <script>x</script>',
+      year: "2026",
+      link: "https://letterboxd.com/film/street-fighter-2026/",
+      poster: "https://a.ltrbxd.com/resized/film-poster/1/0/4/0/2/9/0/1040290-street-fighter-2026-0-600-0-900-crop.jpg?v=7744b37c",
+    },
+    {
+      id: 42,
+      title: "No Poster Yet",
+      year: "",
+      link: "https://letterboxd.com/film/no-poster-yet/",
+      poster: "javascript:alert(1)",
+    },
+  ];
+  const html = update(fullPage, item(1, { watched: "2026-12-01" }), watchlist);
+  assert.deepEqual(ids(html), [1, 1040290, 42]);
+  assert.ok(!/<script|javascript:/.test(html), html);
+  assert.ok(html.includes('<span class="quiet year">2026</span>'));
+  assert.ok(html.includes('<span class="photo"></span>No Poster Yet'));
+  assert.equal(
+    existingWatchlistPosters(html).get(1040290),
+    "https://a.ltrbxd.com/resized/film-poster/1/0/4/0/2/9/0/1040290-street-fighter-2026-0-600-0-900-crop.jpg?v=7744b37c",
+  );
+  assert.throws(() => updateWatchlist(fullPage, []), /no films/);
 });
