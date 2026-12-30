@@ -1049,6 +1049,24 @@ main[data-enhanced] .movies-panel > .films {
   aspect-ratio: 1;
 }
 
+.films .author {
+  margin-top: 0.1rem;
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+
+.films .book-fallback {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  color: var(--quiet);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+  text-wrap: balance;
+}
+
 .films .seen {
   display: flex;
   align-items: baseline;

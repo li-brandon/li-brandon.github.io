@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Books, by Brandon Li</title>
+<meta name="description" content="Books Brandon Li is reading, has read, and wants to read, with ratings.">
+<link rel="canonical" href="https://li-brandon.github.io/books/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://li-brandon.github.io/books/">
+<meta property="og:title" content="Books, by Brandon Li">
+<meta property="og:description" content="Books Brandon Li is reading, has read, and wants to read, with ratings.">
+<meta property="og:image" content="https://li-brandon.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/images/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js"></script>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="/">Brandon Li</a>
+  <nav aria-label="Site">
+    <a href="/blog/">Blog</a>
+    <details class="menu">
+      <summary>
+        Hobbies
+        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div>
+        <a href="/anime/">Anime</a>
+        <a href="/books/" aria-current="page">Books</a>
+        <a href="/games/">Games</a>
+        <a href="/kdramas/">K-dramas</a>
+        <a href="/movies/">Movies</a>
+        <a href="/pokemon/">Pokémon</a>
+        <a href="/restaurants/">Restaurants</a>
+        <a href="/travel/">Travel</a>
+        <a href="/webtoons/">Webtoons</a>
+      </div>
+    </details>
+  </nav>
+  <button id="theme" type="button" hidden aria-label="Switch between light and dark mode" title="Light or dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<main>
+  <div>
+    <h1>Books</h1>
+    <p class="quiet">What I'm reading, have read, and want to read. Each one links to its page on <a href="https://www.goodreads.com">Goodreads</a>.</p>
+    <div id="filter" class="jump" role="group" aria-label="Shelf" hidden></div>
+  </div>
+
+  <!-- scripts/update-books.mjs fills this list from a Goodreads library CSV export. -->
+  <ul class="films books">
+    <li data-id="40121378" data-group="Reading">
+      <a href="https://www.goodreads.com/book/show/40121378"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1f/1b/d3/1f1bd34a-aa29-25e8-b133-7e19b38a5702/9780735211308.d.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Atomic Habits: An Easy &amp; Proven Way to Build Good Habits &amp; Break Bad Ones</a>
+      <p class="author">James Clear</p>
+      <p class="seen">
+        <span class="quiet">Reading</span>
+      </p>
+    </li>
+    <li data-id="8117884" data-group="Reading">
+      <a href="https://www.goodreads.com/book/show/8117884"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781440630514-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Children of Dune (Dune, #3)</a>
+      <p class="author">Frank Herbert</p>
+      <p class="seen">
+        <span class="quiet">Reading</span>
+      </p>
+    </li>
+    <li data-id="36294636" data-group="Reading">
+      <a href="https://www.goodreads.com/book/show/36294636"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781501144332-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Why We Sleep: Unlocking the Power of Sleep and Dreams</a>
+      <p class="author">Matthew Walker</p>
+      <p class="seen">
+        <span class="quiet">Reading</span>
+      </p>
+    </li>
+    <li data-id="54785515" data-group="Reading">
+      <a href="https://www.goodreads.com/book/show/54785515"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780374159122-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Four Thousand Weeks: Time Management for Mortals</a>
+      <p class="author">Oliver Burkeman</p>
+      <p class="seen">
+        <span class="quiet">Reading</span>
+      </p>
+    </li>
+    <li data-id="223695960" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/223695960"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/1f/9d/94/1f9d94f6-da82-572b-e162-4dfc279c35e5/9798893310856.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>The Simple Path to Wealth: Your Road Map to Financial Independence and a Rich, Free Life (The Simple Path to Wealth Books)</a>
+      <p class="author">J.L. Collins</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="243774062" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/243774062"><span class="photo book-fallback" aria-hidden="true"><span>Dungeon Crawler Carl</span></span>Dungeon Crawler Carl (Dungeon Crawler Carl Graphic Novel #1)</a>
+      <p class="author">Tevagah</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="38348301" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/38348301"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication112/v4/c1/6b/da/c16bdad1-c62e-ae79-9abb-8a56799e7c9d/9781579658519.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Buttermilk Graffiti: A Chef's Journey to Discover America's New Melting-Pot Cuisine</a>
+      <p class="author">Edward Lee</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="43419431" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/43419431"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication122/v4/85/70/2f/85702f34-2982-e2ee-d883-b5ffc3ae0897/9781101658055.d.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Dune (Dune, #1)</a>
+      <p class="author">Frank Herbert</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="24172101" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/24172101"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/6b/8c/92/6b8c9258-db1d-8994-45ae-3e75dc221651/9781484719329.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>The Sword of Summer (Magnus Chase and the Gods of Asgard, #1)</a>
+      <p class="author">Rick Riordan</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 4"><span class="sr">Rated 4 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="214333691" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/214333691"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/b2/44/87/b244876f-b6e1-fc67-a11e-d36fb41d3948/9781546171478.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Sunrise on the Reaping (The Hunger Games)</a>
+      <p class="author">Suzanne Collins</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 4"><span class="sr">Rated 4 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="55147753" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/55147753"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication124/v4/90/bb/3e/90bb3e3d-c1d4-6578-3631-f008dc27a919/1031831405.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>What Cats Want: An Illustrated Guide for Truly Understanding Your Cat</a>
+      <p class="author">Yuki Hattori</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="8117883" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/8117883"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/1c/22/c1/1c22c1a6-5be1-2ce9-3ee3-d2e0ebba1ed3/9781101157879.d.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Dune Messiah (Dune, #2)</a>
+      <p class="author">Frank Herbert</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="52402474" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/52402474"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication123/v4/ec/f8/c1/ecf8c1d4-dee6-ed28-2396-ba30033d87b7/9781642934090.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Discussion Materials: Tales of a Rookie Wall Street Investment Banker</a>
+      <p class="author">Bill Keenan</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="44033470" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/44033470"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781720193869-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Sword of Kaigen</a>
+      <p class="author">M.L. Wang</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="19108418" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/19108418"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/c2/8c/27/c28c27f1-e859-3416-2441-7146ec5e07fd/9780759523203.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Monkey Business: Swinging Through the Wall Street Jungle</a>
+      <p class="author">John Rolfe</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="33574273" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/33574273"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781250153272-L.jpg" width="460" height="690" alt="" loading="lazy"></span>A Wrinkle in Time (Time Quintet, #1)</a>
+      <p class="author">Madeleine L'Engle</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="375802" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/375802"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780812550702-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Ender’s Game (Ender's Saga, #1)</a>
+      <p class="author">Orson Scott Card</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="1202" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/1202"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780061234002-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Freakonomics: A Rogue Economist Explores the Hidden Side of Everything</a>
+      <p class="author">Steven D. Levitt</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="3" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/3"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780439554930-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Harry Potter and the Sorcerer's Stone (Harry Potter, #1)</a>
+      <p class="author">J.K. Rowling</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="7624" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/7624"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780140283334-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Lord of the Flies</a>
+      <p class="author">William Golding</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="11084145" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/11084145"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781451648539-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Steve Jobs</a>
+      <p class="author">Walter Isaacson</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="19063" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/19063"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/f4/8d/77/f48d77fd-fa32-fd1f-0a32-76b72774edc1/9780307433848.d.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>The Book Thief</a>
+      <p class="author">Markus Zusak</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="5907" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/5907"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication122/v4/8a/d8/61/8ad861cd-9c83-512c-d13e-022e625ef4b6/9780547951973.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>The Hobbit, or There and Back Again</a>
+      <p class="author">J.R.R. Tolkien</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="2657" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/2657"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780060935467-L.jpg" width="460" height="690" alt="" loading="lazy"></span>To Kill a Mockingbird</a>
+      <p class="author">Harper Lee</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="8664353" data-group="Read">
+      <a href="https://www.goodreads.com/book/show/8664353"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781400064168-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Unbroken: A World War II Story of Survival, Resilience and Redemption</a>
+      <p class="author">Laura Hillenbrand</p>
+      <p class="seen">
+        <span class="rating" style="--rating: 5"><span class="sr">Rated 5 out of 5</span></span>
+        <span class="quiet">Read</span>
+      </p>
+    </li>
+    <li data-id="61729338" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/61729338"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781800751286-L.jpg" width="460" height="690" alt="" loading="lazy"></span>7 Rules of Power</a>
+      <p class="author">PFEFFER JEFFREY</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="46092833" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/46092833"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781099617201-L.jpg" width="460" height="690" alt="" loading="lazy"></span>A Beginner's Guide to the Stock Market: Everything You Need to Start Making Money Today</a>
+      <p class="author">Matthew R. Kratter</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="2150269" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/2150269"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780373116355-L.jpg" width="460" height="690" alt="" loading="lazy"></span>A Solitary Heart</a>
+      <p class="author">Amanda Carpenter</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="1208864" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/1208864"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780283999598-L.jpg" width="460" height="690" alt="" loading="lazy"></span>About Face</a>
+      <p class="author">David H. Hackworth</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="51108649" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/51108649"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781797101392-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Author in Chief: The Untold Story of Our Presidents and the Books They Wrote</a>
+      <p class="author">Craig Fehrman</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="52696913" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/52696913"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication124/v4/6a/6a/fa/6a6afa15-68d3-cd4f-18ba-5334f9c99499/9781250131218.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Black Wave: Saudi Arabia, Iran, and the Forty-Year Rivalry That Unraveled Culture, Religion, and Collective Memory in the Middle East</a>
+      <p class="author">Kim Ghattas</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="8097193" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/8097193"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780743219037-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Bowling Alone</a>
+      <p class="author">Robert D. Putnam</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="36315171" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/36315171"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/d8/08/79/d80879b2-f977-bb0b-398b-7f454ffd81d7/1058571462.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Business Adventures: Twelve Classic Tales from the World of Wall Street</a>
+      <p class="author">John Brooks</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="41721428" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/41721428"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/67/32/aa/6732aaaa-32c8-f113-9e94-7a987d8191ce/9781544512266.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Can't Hurt Me: Master Your Mind and Defy the Odds</a>
+      <p class="author">David Goggins</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="54814676" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/54814676"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780525657743-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Crying in H Mart</a>
+      <p class="author">Michelle Zauner</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="23463279" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/23463279"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/fc/84/ca/fc84ca89-4afb-14d1-f9f3-567cfd0c8768/9781098119027.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Designing Data-Intensive Applications</a>
+      <p class="author">Martin Kleppmann</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="44294973" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/44294973"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication113/v4/32/71/f0/3271f09e-33d6-36b7-a87f-66e12289866e/9781640122598.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Drunk in China: Baijiu and the World's Oldest Drinking Culture</a>
+      <p class="author">Derek Sandhaus</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="228310348" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/228310348"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication126/v4/d4/c7/84/d4c78414-6599-e723-71de-837a0197dbd9/9781982181307.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Elon Musk</a>
+      <p class="author">Walter Isaacson</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="318531" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/318531"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780345437761-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Eyes Wide Open: A Memoir of Stanley Kubrick</a>
+      <p class="author">Frederic Raphael</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="9963483" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/9963483"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780470907757-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Falling Upward: A Spirituality for the Two Halves of Life</a>
+      <p class="author">Richard Rohr</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="15869149" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/15869149"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781118428566-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Falling Upward: A Spirituality for the Two Halves of Life -- A Companion Journal</a>
+      <p class="author">Richard Rohr</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="177058906" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/177058906"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/9a/1b/9d/9a1b9d6b-1c12-cecb-c177-8e567033b051/9781668006542.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Fluke: Chance, Chaos, and Why Everything We Do Matters</a>
+      <p class="author">Brian Klaas</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="26046337" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/26046337"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication111/v4/19/d4/70/19d4704f-e534-4e56-2020-708363d87d4d/9781501111129.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Grit: The Power of Passion and Perseverance</a>
+      <p class="author">Angela Duckworth</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="31279535" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/31279535"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication123/v4/d8/7b/9b/d87b9b68-21f8-3926-e544-2012b397bf1a/9780451497222.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Hacking Growth</a>
+      <p class="author">Sean Ellis</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="97872665" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/97872665"><span class="photo book-fallback" aria-hidden="true"><span>How To Not Die Alone</span></span>How To Not Die Alone: The Surprising Science That Will Help You Find Love: Love Problem Solution</a>
+      <p class="author">Ezra Cawood</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="28085934" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/28085934"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781897384558-L.jpg" width="460" height="690" alt="" loading="lazy"></span>How to Win Friends and Influence People</a>
+      <p class="author">Dale Carnegie</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="7810153" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/7810153"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780761156314-L.jpg" width="460" height="690" alt="" loading="lazy"></span>I Will Teach You to Be Rich</a>
+      <p class="author">Ramit Sethi</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="7973566" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/7973566"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780373114856-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Irresistible Enemy</a>
+      <p class="author">Lilian Peake</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="30962055" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/30962055"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781594206641-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Irresistible: The Rise of Addictive Technology and the Business of Keeping Us Hooked</a>
+      <p class="author">Adam Alter</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="1176" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/1176"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication/ab/98/68/mzi.sezczgip.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Liar's Poker: Rising Through the Wreckage on Wall Street</a>
+      <p class="author">Michael Lewis</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="22939470" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/22939470"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780674419377-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Make It Stick: The Science of Successful Learning</a>
+      <p class="author">Peter C. Brown</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="31159766" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/31159766"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780807067994-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Man's Search for Meaning: A Young Adult Edition</a>
+      <p class="author">Viktor E. Frankl</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="123857637" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/123857637"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781847941497-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Never Split the Difference: Negotiating as if Your Life Depended on It</a>
+      <p class="author">Chris Voss</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="4221103" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/4221103"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780061713569-L.jpg" width="460" height="690" alt="" loading="lazy"></span>On Writing Well: The Classic Guide To Writing Nonfiction</a>
+      <p class="author">William Zinsser</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="7141561" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/7141561"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/83/f5/f5/83f5f51e-effd-1652-8564-46a573c4a685/cover.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Personal Memoirs of Ulysses S. Grant</a>
+      <p class="author">Ulysses S. Grant</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="40112375" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/40112375"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication128/v4/3f/b0/0e/3fb00e31-6f51-dd48-0740-fd2f1eb699f2/9781471170911.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Physical Intelligence</a>
+      <p class="author">Claire Dale</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="100779" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/100779"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780471770886-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Reminiscences of a Stock Operator</a>
+      <p class="author">Edwin Lefèvre</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="42514967" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/42514967"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/77/8b/31/778b31d9-92c8-91ea-2d64-8228aee81948/9780385543378.d.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Say Nothing</a>
+      <p class="author">Patrick Radden Keefe</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="7469" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/7469"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780070244962-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Security Analysis</a>
+      <p class="author">Benjamin Graham</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="27220736" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/27220736"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781501135910-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Shoe Dog: A Memoir by the Creator of Nike</a>
+      <p class="author">Phil Knight</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="34017100" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/34017100"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780062692863-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Stick with It: A Scientifically Proven Process for Changing Your Life-for Good</a>
+      <p class="author">Sean Young</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="35756625" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/35756625"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781504046718-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Summary and Analysis of The Lean Startup: How Today's Entrepreneurs Use Continuous Innovation to Create Radically Successful Businesses: Based on the Book by Eric Ries (Smart Summaries)</a>
+      <p class="author">Worth Books</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="43385933" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/43385933"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781976182198-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Swipe to Unlock: The Primer on Technology and Business Strategy</a>
+      <p class="author">Parth Detroja</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="9278897" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/9278897"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication3/v4/07/cd/f5/07cdf538-cd6d-09ed-f97b-12f339e1ce7f/9780307463654.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>The 4-Hour Work Week: Escape the 9-5, Live Anywhere and Join the New Rich</a>
+      <p class="author">Timothy Ferriss</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="50254013" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/50254013"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication124/v4/91/7a/0f/917a0fae-2383-1504-a52b-792838b0a12f/1030031288.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>The Anarchy: The Relentless Rise of the East India Company</a>
+      <p class="author">William Dalrymple</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="530415" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/530415"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9789056995010-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Art of Doing Science and Engineering: Learning to Learn</a>
+      <p class="author">Richard Hamming</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="8794230" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/8794230"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781427211767-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Art of Possibility: Transforming Professional and Personal Life</a>
+      <p class="author">Rosamund Stone Zander</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="9630240" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/9630240"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780471779216-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Bogleheads' Guide to Investing</a>
+      <p class="author">Taylor Larimore</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="36025578" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/36025578"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781538456101-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The City of Brass (The Daevabad Trilogy, #1)</a>
+      <p class="author">S.A. Chakraborty</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="25387387" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/25387387"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780553418422-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Emotional Edge: Discover Your Inner Age, Ignite Your Hidden Strengths, and Reroute Misdirected Fear to Live Your Fullest</a>
+      <p class="author">Crystal Andrus Morissette</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="33571709" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/33571709"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780525496267-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Four Tendencies: The Indispensable Personality Profiles That Reveal How to Make Your Life Better (and Other People's Lives Better, Too)</a>
+      <p class="author">Gretchen Rubin</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="41574287" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/41574287"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781594633157-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Heartbeat of Wounded Knee: Native America from 1890 to the Present</a>
+      <p class="author">David Treuer</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="43521324" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/43521324"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780062820723-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Hot Hand: The Mystery and Science of Streaks</a>
+      <p class="author">Ben Cohen</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="33570495" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/33570495"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780143110378-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Inevitable: Understanding the 12 Technological Forces That Will Shape Our Future</a>
+      <p class="author">Kevin Kelly</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="38390751" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/38390751"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780735213500-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Infinite Game</a>
+      <p class="author">Simon Sinek</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="241434373" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/241434373"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780593831847-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Infinity Machine: Demis Hassabis, DeepMind, and the Quest for Superintelligence</a>
+      <p class="author">Sebastian Mallaby</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="40230101" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/40230101"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780374201234-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Mamba Mentality: How I Play</a>
+      <p class="author">Kobe Bryant</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="24629166" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/24629166"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780795314865-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Millionaire Next Door (Millionaire Set)</a>
+      <p class="author">Thomas J. Stanley</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="18668059" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/18668059"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781591846352-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Obstacle Is the Way: The Timeless Art of Turning Trials into Triumph</a>
+      <p class="author">Ryan Holiday</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="6708" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/6708"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/35/b4/10/35b41056-79e9-87ef-9fb8-2a4fa7c6791d/9781577313113.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>The Power of Now: A Guide to Spiritual Enlightenment</a>
+      <p class="author">Eckhart Tolle</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="51181015" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/51181015"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/31/d7/8c/31d78c22-9fe6-4977-2d3e-e02e037bb182/9780857197696.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>The Psychology of Money</a>
+      <p class="author">Morgan Housel</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="44525305" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/44525305"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication113/v4/74/c2/c1/74c2c1b7-6b66-3739-66db-3e23556c6b47/9780399592102.d.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>The Ride of a Lifetime: Lessons Learned from 15 Years as CEO of the Walt Disney Company</a>
+      <p class="author">Robert Iger</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="44326314" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/44326314"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication123/v4/e6/7d/92/e67d9228-62bd-73ff-9971-00b21cb95c91/9780674242234-frontcover.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>The Shenzhen Experiment: The Story of China’s Instant City</a>
+      <p class="author">Juan Du</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="32064553" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/32064553"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781447257011-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Sixth Man (Sean King &amp; Michelle Maxwell, #5)</a>
+      <p class="author">David Baldacci</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="45029482" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/45029482"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781538760529-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Skeptics' Guide to the Universe: How to Know What's Really Real in a World Increasingly Full of Fake</a>
+      <p class="author">Steven Novella</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="299664" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/299664"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780785289104-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The Total Money Makeover: A Proven Plan for Financial Fitness</a>
+      <p class="author">Dave Ramsey</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="714777" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/714777"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780752860312-L.jpg" width="460" height="690" alt="" loading="lazy"></span>The War of Art : Winning the Inner Creative Battle</a>
+      <p class="author">Steven Pressfield</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="44561117" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/44561117"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780008294922-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Trick Mirror</a>
+      <p class="author">Jia Tolentino</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="1846032" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/1846032"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781558608665-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Why Programs Fail: A Guide to Systematic Debugging</a>
+      <p class="author">Andreas Zeller</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="49930783" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/49930783"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9781797107653-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Why We're Polarized</a>
+      <p class="author">Ezra Klein</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="34051011" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/34051011"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication125/v4/d9/4a/e5/d94ae54d-9529-c42f-93b5-bbb07d7aa948/9781455563913.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Pachinko</a>
+      <p class="author">Min Jin Lee</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="11757809" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/11757809"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication60/v4/a4/ee/2e/a4ee2e01-6f2b-e7b7-ba79-8763127a30fd/9781101517635.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Super Mario: How Nintendo Conquered America</a>
+      <p class="author">Jeff Ryan</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="34673040" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/34673040"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication123/v4/76/ca/59/76ca599f-d3fd-26c3-85f8-ec4fa1e64f4b/1027291143.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>University of Berkshire Hathaway: 30 Years of Lessons Learned from Warren Buffett &amp; Charlie Munger at the Annual Shareholders Meeting</a>
+      <p class="author">Daniel Pecaut</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="214390561" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/214390561"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/d1/08/b7/d108b7ee-033d-d050-5a2f-823419803418/9780593715147.d.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Tiny Experiments: How to Live Freely in a Goal-Obsessed World</a>
+      <p class="author">Anne-Laure Le Cunff</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="18866263" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/18866263"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication/92/cc/9e/mzi.euqkoudv.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Trading in the Zone: Master the Market with Confidence, Discipline, and a Winning Attitude</a>
+      <p class="author">Mark Douglas</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="40078926" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/40078926"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication115/v4/af/4d/e7/af4de7b7-8979-0a69-4d10-22615a6cf274/e78134f7-06e6-4adf-86c6-d89d2dbaee29_cover_image.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Master Your Emotions (Mastery Series, #2)</a>
+      <p class="author">Thibaut Meurisse</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="21463939" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/21463939"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication122/v4/cc/48/d6/cc48d6eb-d2e8-7b29-4907-141720f5ef5f/9780525537120.d.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>What If? Serious Scientific Answers to Absurd Hypothetical Questions</a>
+      <p class="author">Randall Munroe</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="48495926" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/48495926"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication113/v4/b6/b4/b4/b6b4b41f-9661-3fd8-4eaa-e8c013e74742/9780735213166.d.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Facebook: The Inside Story</a>
+      <p class="author">Steven Levy</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="36354664" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/36354664"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication118/v4/4f/82/83/4f8283f9-7b9e-4942-d7b3-6f952984c0ac/9780804189965.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Rise and Grind: Outperform, Outwork, and Outhustle Your Way to a More Successful and Rewarding Life</a>
+      <p class="author">Daymond John</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="40961427" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/40961427"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication116/v4/a4/6a/81/a46a81da-a5ed-e390-9840-79decabf6c5c/9780547249643.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>1984</a>
+      <p class="author">George Orwell</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="13496" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/13496"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780553588484-L.jpg" width="460" height="690" alt="" loading="lazy"></span>A Game of Thrones (A Song of Ice and Fire, #1)</a>
+      <p class="author">George R.R. Martin</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="94799" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/94799"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780385495653-L.jpg" width="460" height="690" alt="" loading="lazy"></span>Ghost Soldiers: The Epic Account of World War II's Greatest Rescue Mission</a>
+      <p class="author">Hampton Sides</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="798635" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/798635"><span class="photo"><img src="https://covers.openlibrary.org/b/isbn/9780393330434-L.jpg" width="460" height="690" alt="" loading="lazy"></span>iWoz: Computer Geek to Cult Icon: How I Invented the Personal Computer, Co-Founded Apple, and Had Fun Doing It</a>
+      <p class="author">Steve Wozniak</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="23692271" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/23692271"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication128/v4/85/65/db/8565db0b-0a9d-0c64-f99f-7ef3e1123e94/9780062316103_marketingimage.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>Sapiens: A Brief History of Humankind</a>
+      <p class="author">Yuval Noah Harari</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="386162" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/386162"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication115/v4/69/4c/8a/694c8afe-d07b-8197-0cd3-76afd7ebfac4/9780307417138.d.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>The Hitchhiker’s Guide to the Galaxy (The Hitchhiker's Guide to the Galaxy, #1)</a>
+      <p class="author">Douglas Adams</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+    <li data-id="2612" data-group="Want to read">
+      <a href="https://www.goodreads.com/book/show/2612"><span class="photo"><img src="https://is1-ssl.mzstatic.com/image/thumb/Publication115/v4/2c/fe/87/2cfe875c-3d22-4830-4a92-49ed6a528a34/9780759574731.jpg/600x900bb.jpg" width="460" height="690" alt="" loading="lazy"></span>The Tipping Point: How Little Things Can Make a Big Difference</a>
+      <p class="author">Malcolm Gladwell</p>
+      <p class="seen">
+        <span class="quiet">Want to read</span>
+      </p>
+    </li>
+  </ul>
+</main>
+<script src="/filter.js"></script>
+</body>
+</html>

@@ -12,6 +12,7 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 | Restaurants | `restaurants/index.html` | Reviews, grouped by city |
 | Movies | `movies/index.html` | Films and watchlist from Letterboxd, updated every day |
 | Anime | `anime/index.html` | Anime from MyAnimeList, updated every day |
+| Books | `books/index.html` | Books Brandon is reading, has read, and wants to read, from Goodreads |
 | Games | `games/index.html` | Nintendo Switch and Switch 2 games from Deku Deals |
 | K-dramas | `kdramas/index.html` | K-dramas Brandon has watched, with details from TVmaze |
 | Webtoons | `webtoons/index.html` | Webtoons Brandon is reading, with a status from AniList that updates every day |
@@ -82,6 +83,16 @@ For a new city, copy a whole `<section>`, give it a new `id`, and add a link to 
 ### Photos
 
 Export photos as JPEG, about 1600 pixels on the long side, **without location details**. In the Photos app on a Mac, choose File, Export, and untick "Location Information". `node --test` fails if a JPEG still holds a GPS location.
+
+### A book
+
+Export your library from [Goodreads](https://www.goodreads.com/review/import) (**My Books** → **Import and export** → **Export Library**), then run:
+
+```sh
+node scripts/update-books.mjs path/to/goodreads_library_export.csv
+```
+
+This updates `books/index.html` with your Reading, Read, and Want to read shelves, deduplicating multiple editions and fetching book covers from Open Library and Apple Books.
 
 ### A movie
 
