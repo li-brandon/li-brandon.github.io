@@ -1045,6 +1045,10 @@ main[data-enhanced] .movies-panel > .films {
   aspect-ratio: 2 / 3;
 }
 
+.films.games .photo {
+  aspect-ratio: 1;
+}
+
 .films .seen {
   display: flex;
   align-items: baseline;

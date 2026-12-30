@@ -12,6 +12,7 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 | Restaurants | `restaurants/index.html` | Reviews, grouped by city |
 | Movies | `movies/index.html` | Films and watchlist from Letterboxd, updated every day |
 | Anime | `anime/index.html` | Anime from MyAnimeList, updated every day |
+| Games | `games/index.html` | Nintendo Switch and Switch 2 games from Deku Deals |
 | K-dramas | `kdramas/index.html` | K-dramas Brandon has watched, with details from TVmaze |
 | Webtoons | `webtoons/index.html` | Webtoons Brandon is reading, with a status from AniList that updates every day |
 | Pokémon | `pokemon/index.html` | A binder of cards, read from `pokemon/cards.json` |
@@ -100,6 +101,16 @@ Add it to [MyAnimeList](https://myanimelist.net/animelist/librandon0706). The `A
 node scripts/update-anime.mjs
 ```
 
+### Games
+
+Export your collection as JSON from Deku Deals and pass the file to the script:
+
+```sh
+node scripts/update-games.mjs path/to/collection.json
+```
+
+Run it with no arguments to refresh cover art from Deku Deals for the games already on `games/index.html`.
+
 ### A K-drama
 
 Look up its [TVmaze](https://www.tvmaze.com) ID by name, then add it with a status of `watching`, `finished` or `dropped`:
@@ -164,6 +175,6 @@ node scripts/update-monkeytype.mjs
 
 The Fidelity and Fidelity Labs logos are trademarks of FMR LLC. The WashU shield is a trademark of Washington University in St. Louis. They are here only to name Brandon's employers and college.
 
-Movie posters load from Letterboxd, webtoon covers from AniList, and anime posters from MyAnimeList. K-drama details and posters come from [TVmaze](https://www.tvmaze.com), under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
+Movie posters load from Letterboxd, webtoon covers from AniList, anime posters from MyAnimeList, and game covers from Deku Deals. K-drama details and posters come from [TVmaze](https://www.tvmaze.com), under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The Pokémon page is unofficial and not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Card pictures load from TCGdex and the [Pokémon TCG API](https://pokemontcg.io).
