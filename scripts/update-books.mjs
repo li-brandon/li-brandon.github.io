@@ -1,5 +1,6 @@
 // Keeps books/index.html up to date with a Goodreads library CSV export.
 //
+//   node scripts/update-books.mjs                             refreshes missing and Open Library covers
 //   node scripts/update-books.mjs goodreads_library_export.csv
 //
 // Export from Goodreads -> My Books -> Import and export -> Export Library.
@@ -12,7 +13,10 @@ import { escape, withStars } from "./update-webtoons.mjs";
 const PAGE = new URL("../books/index.html", import.meta.url);
 const OPEN = '<ul class="films books">\n';
 const CLOSE = "  </ul>";
-const COVER = /^https:\/\/(covers\.openlibrary\.org\/b\/[\w/.-]+|is\d+-ssl\.mzstatic\.com\/image\/thumb\/[\w/.-]+)$/;
+const COVER =
+  /^https:\/\/(m\.media-amazon\.com\/images\/S\/compressed\.photo\.goodreads\.com\/books\/[\w/.-]+|is\d+-ssl\.mzstatic\.com\/image\/thumb\/[\w/.-]+|covers\.openlibrary\.org\/b\/[\w/.-]+)$/;
+const GOODREADS_COVER = /^https:\/\/m\.media-amazon\.com\/images\/S\/compressed\.photo\.goodreads\.com\/books\/[\w/.-]+$/;
+const OPEN_LIBRARY_COVER = /^https:\/\/covers\.openlibrary\.org\//;
 const ENTRY = / *<li data-id="(\d+)" data-group="[^"]*">[\s\S]*?<\/li>\n/g;
 
 const SHELF = {
@@ -177,6 +181,30 @@ function searchTitle(title) {
   return title.replace(/\s*\([^)]*\)\s*/g, " ").split(":")[0].replace(/\s+/g, " ").trim();
 }
 
+/** Extracts a Goodreads cover image URL from a Goodreads book page's HTML. */
+export function goodreadsCoverFromHtml(html) {
+  const og =
+    html.match(/<meta[^>]*property=['"]og:image['"][^>]*content=['"]([^'"]+)['"]/)?.[1] ??
+    html.match(/<meta[^>]*content=['"]([^'"]+)['"][^>]*property=['"]og:image['"]/)?.[1];
+  if (!og || /nophoto/i.test(og) || !GOODREADS_COVER.test(og)) return null;
+  const sized = og.replace(/(?:\._S[XY]\d+_)?\.jpg$/i, "._SY600_.jpg");
+  return GOODREADS_COVER.test(sized) ? sized : og;
+}
+
+/** Fetches the edition's cover URL from its public Goodreads page. */
+async function goodreadsCover(id) {
+  if (!/^\d+$/.test(String(id ?? ""))) return null;
+  try {
+    const res = await fetch(`https://www.goodreads.com/book/show/${id}`, {
+      headers: { "user-agent": "Mozilla/5.0 (compatible; li-brandon.github.io)" },
+    });
+    if (!res.ok) return null;
+    return goodreadsCoverFromHtml(await res.text());
+  } catch {
+    return null;
+  }
+}
+
 /** Checks if an Open Library ISBN cover exists. */
 async function openLibraryIsbnCover(isbn) {
   if (!isbn) return null;
@@ -229,12 +257,13 @@ async function openLibrarySearchCover(book) {
   }
 }
 
-/** Finds a usable cover URL for a book using Open Library and Apple Books. */
+/** Finds a usable cover URL for a book, preferring Goodreads and Apple Books over Open Library. */
 async function fetchCover(book) {
   return (
+    (await goodreadsCover(book.id)) ??
+    (await appleBooksCover(book)) ??
     (await openLibraryIsbnCover(book.isbn13)) ??
     (await openLibraryIsbnCover(book.isbn)) ??
-    (await appleBooksCover(book)) ??
     (await openLibrarySearchCover(book))
   );
 }
@@ -270,35 +299,77 @@ export function update(html, books) {
   return html.slice(0, start + OPEN.length) + body + html.slice(end);
 }
 
+/** Replaces the cover markup for specific book IDs already on the page. */
+export function refreshCovers(html, covers) {
+  const byId = new Map(covers.map(({ id, cover }) => [id, cover]));
+  return html.replace(ENTRY, (entry, id) => {
+    const cover = byId.get(id);
+    if (!cover || !COVER.test(cover)) return entry;
+    const img = `<span class="photo"><img src="${cover}" width="460" height="690" alt="" loading="lazy"></span>`;
+    return entry.replace(
+      /<span class="photo(?: book-fallback)?"[^>]*>[\s\S]*?<\/span>(?:<\/span>)?/,
+      img,
+    );
+  });
+}
+
+/** Extracts minimal book metadata for entries currently on the page. */
+function pageBooks(html) {
+  const unescape = (s) =>
+    s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
+  return [...html.matchAll(ENTRY)].map(([entry, id]) => ({
+    id,
+    title: unescape(entry.match(/<\/span>([^<]+)<\/a>/)?.[1] ?? ""),
+    author: unescape(entry.match(/<p class="author">([^<]+)<\/p>/)?.[1] ?? ""),
+    cover: entry.match(/<img src="([^"]+)"/)?.[1] ?? null,
+  }));
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const [csvPath] = process.argv.slice(2);
-  if (!csvPath) {
-    console.error("Usage: node scripts/update-books.mjs <goodreads_library_export.csv>");
-    process.exit(1);
-  }
   const html = await readFile(PAGE, "utf8");
-  const cached = existingCovers(html);
-  const rows = parseCsv(await readFile(csvPath, "utf8"));
-  const books = normalizeLibrary(rows);
 
-  const enriched = [];
-  let fetched = 0;
-  let missing = 0;
-  for (const book of books) {
-    let cover = cached.get(book.id) ?? null;
-    if (!cover) {
-      cover = await fetchCover(book);
-      fetched++;
-      if (fetched % 5 === 0) await wait(150);
+  if (!csvPath) {
+    const targets = pageBooks(html).filter((b) => !b.cover || OPEN_LIBRARY_COVER.test(b.cover));
+    const updates = [];
+    let resolved = 0;
+    for (const book of targets) {
+      if (updates.length) await wait(150);
+      const cover = (await goodreadsCover(book.id)) ?? (await appleBooksCover(book));
+      if (cover) {
+        updates.push({ id: book.id, cover });
+        resolved++;
+      } else {
+        console.warn(`No reliable cover found for ${book.id} (${book.title})`);
+      }
     }
-    if (!cover) {
-      missing++;
-      console.warn(`No cover found for ${book.id} (${book.title})`);
+    const next = refreshCovers(html, updates);
+    if (next !== html) await writeFile(PAGE, next);
+    console.log(`Refreshed ${resolved} of ${targets.length} book covers.`);
+  } else {
+    const cached = existingCovers(html);
+    const rows = parseCsv(await readFile(csvPath, "utf8"));
+    const books = normalizeLibrary(rows);
+
+    const enriched = [];
+    let fetched = 0;
+    let missing = 0;
+    for (const book of books) {
+      let cover = cached.get(book.id) ?? null;
+      if (!cover || OPEN_LIBRARY_COVER.test(cover)) {
+        cover = (await fetchCover(book)) ?? cover;
+        fetched++;
+        if (fetched % 5 === 0) await wait(150);
+      }
+      if (!cover) {
+        missing++;
+        console.warn(`No cover found for ${book.id} (${book.title})`);
+      }
+      enriched.push({ ...book, cover });
     }
-    enriched.push({ ...book, cover });
+
+    const next = update(html, enriched);
+    if (next !== html) await writeFile(PAGE, next);
+    console.log(`Updated books/index.html with ${enriched.length} books (${enriched.length - missing} with covers, ${missing} fallback).`);
   }
-
-  const next = update(html, enriched);
-  if (next !== html) await writeFile(PAGE, next);
-  console.log(`Updated books/index.html with ${enriched.length} books (${enriched.length - missing} with covers, ${missing} fallback).`);
 }

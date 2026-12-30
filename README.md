@@ -92,7 +92,7 @@ Export your library from [Goodreads](https://www.goodreads.com/review/import) (*
 node scripts/update-books.mjs path/to/goodreads_library_export.csv
 ```
 
-This updates `books/index.html` with your Reading, Read, and Want to read shelves, deduplicating multiple editions and fetching book covers from Open Library and Apple Books.
+This updates `books/index.html` with your Reading, Read, and Want to read shelves, deduplicating multiple editions and fetching book covers from Goodreads, Apple Books, and Open Library. Run it with no arguments to refresh missing or Open Library covers already on `books/index.html`.
 
 ### A movie
 
