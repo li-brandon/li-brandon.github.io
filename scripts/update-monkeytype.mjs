@@ -1,4 +1,4 @@
-// Fills the Monkeytype widget in hobbies/index.html and the typing record in index.html from Monkeytype's public API.
+// Fills the Monkeytype widget in stats/index.html and the typing record in index.html from Monkeytype's public API.
 //
 //   node scripts/update-monkeytype.mjs
 //
@@ -11,7 +11,7 @@ import { footerItems, summarizeProfile } from "../monkeytype.js";
 const USER = "li-brandon";
 const PROFILE = `https://api.monkeytype.com/users/${USER}/profile`;
 const HOME = new URL("../index.html", import.meta.url);
-const HOBBIES = new URL("../hobbies/index.html", import.meta.url);
+const STATS = new URL("../stats/index.html", import.meta.url);
 const STATUS = /(<span id="status" role="status"(?: data-best="\d+")?>)I type up to \d+ words per minute\.(<\/span>)/;
 const WIDGET = /(<section aria-labelledby="typing">\n *<h2 id="typing">Typing<\/h2>\n *<!--[\s\S]*?-->\n)[\s\S]*?(\n *<\/section>)/;
 
@@ -57,7 +57,7 @@ function renderGroup(mode, heading, list) {
   ].join("\n");
 }
 
-/** The Monkeytype widget markup for hobbies/index.html. */
+/** The Monkeytype widget markup for stats/index.html. */
 export function renderWidget(summary) {
   const groups = [renderGroup("time", "Time", summary.time), renderGroup("words", "Words", summary.words)].filter(Boolean);
   const hasBoth = summary.time.length > 0 && summary.words.length > 0;
@@ -101,7 +101,7 @@ export function renderWidget(summary) {
   return lines.filter(Boolean).join("\n");
 }
 
-/** The Hobbies page with the latest Monkeytype stats. */
+/** The Stats page with the latest Monkeytype stats. */
 export function update(html, payload) {
   const summary = summarizeProfile(payload);
   if (!WIDGET.test(html)) throw new Error("The page has no Typing section");
@@ -122,7 +122,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const response = await fetch(PROFILE);
   if (!response.ok) throw new Error(`Monkeytype returned ${response.status}`);
   const payload = await response.json();
-  for (const [page, change] of [[HOBBIES, update], [HOME, updateBest]]) {
+  for (const [page, change] of [[STATS, update], [HOME, updateBest]]) {
     const html = await readFile(page, "utf8");
     const next = change(html, payload);
     if (next !== html) await writeFile(page, next);

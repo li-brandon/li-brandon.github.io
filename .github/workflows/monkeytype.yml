@@ -23,7 +23,7 @@ jobs:
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "chore(home): 🍱 Update Monkeytype stats"
+          git commit -am "chore(stats): 🍱 Update Monkeytype stats"
           git push
           # A push made with the workflow's own token does not start a Pages build.
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

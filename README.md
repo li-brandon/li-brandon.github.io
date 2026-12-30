@@ -7,7 +7,8 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 | Page | File | What it holds |
 | --- | --- | --- |
 | Home | `index.html` | Photo, introduction, work, projects and the latest cover from a few hobbies |
-| Hobbies | `hobbies/index.html` | A count and a few covers for each hobby, then AI usage and typing stats |
+| Hobbies | `hobbies/index.html` | A count and a few covers for each hobby |
+| Stats | `stats/index.html` | AI usage and typing stats |
 | About | `about/index.html` | Sends the old address to Home |
 | Blog | `blog/index.html` | The list of posts. Each post is a folder next to it |
 | Travel | `travel/index.html` | Trips, each with notes and photos |
@@ -200,7 +201,7 @@ You can also edit `pokemon/cards.json` by hand:
 
 ## Update the typing stats
 
-The `Monkeytype` workflow in `.github/workflows/monkeytype.yml` refreshes the typing widget in `hobbies/index.html` and the best speed in `index.html` from [Monkeytype](https://monkeytype.com/profile/li-brandon) once a day. To update sooner, run the workflow from the Actions tab, or run this and push the change:
+The `Monkeytype` workflow in `.github/workflows/monkeytype.yml` refreshes the typing widget in `stats/index.html` and the best speed in `index.html` from [Monkeytype](https://monkeytype.com/profile/li-brandon) once a day. To update sooner, run the workflow from the Actions tab, or run this and push the change:
 
 ```sh
 node scripts/update-monkeytype.mjs
@@ -208,7 +209,7 @@ node scripts/update-monkeytype.mjs
 
 ## Update the AI usage
 
-The `Tokscale` workflow in `.github/workflows/tokscale.yml` refreshes the AI usage widget in `hobbies/index.html` from [Tokscale](https://tokscale.ai/u/li-brandon) once a day. Tokscale only knows what you have submitted to it, so the widget's "Updated" date is the date of your last submission. To update sooner, run the workflow from the Actions tab, or run this and push the change:
+The `Tokscale` workflow in `.github/workflows/tokscale.yml` refreshes the AI usage widget in `stats/index.html` from [Tokscale](https://tokscale.ai/u/li-brandon) once a day. Tokscale only knows what you have submitted to it, so the widget's "Updated" date is the date of your last submission. To update sooner, run the workflow from the Actions tab, or run this and push the change:
 
 ```sh
 node scripts/update-tokscale.mjs

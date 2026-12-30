@@ -321,7 +321,7 @@ ul {
   margin-top: 1rem;
 }
 
-/* One line each: logo, name, what it is, and maybe dates. */
+/* Logo, name, what it is, and maybe dates. */
 .rows {
   display: grid;
   gap: 0.9rem;
@@ -351,7 +351,15 @@ ul {
   white-space: nowrap;
 }
 
-/* The description goes under the name. */
+/* The description goes under the name: always in Work, where names are long, and in every list on a phone. */
+.rows.stacked li {
+  grid-template-columns: 1.5rem 1fr auto;
+}
+
+.rows.stacked p {
+  grid-area: 2 / 2 / auto / -1;
+}
+
 @media (max-width: 38rem) {
   .rows li {
     grid-template-columns: 1.5rem 1fr auto;
