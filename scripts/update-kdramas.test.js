@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { put, refresh } from "./update-watched.mjs";
+import { put, refresh } from "./update-kdramas.mjs";
 
 const page = '<ul class="films">\n  </ul>';
 const poster = (name) => `https://static.tvmaze.com/uploads/images/medium_portrait/1/${name}.jpg`;

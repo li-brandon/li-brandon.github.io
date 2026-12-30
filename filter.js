@@ -1,4 +1,4 @@
-// Adds the buttons that show one group of a list, on Movies, Webtoons, Anime, K-dramas and Shows. Without this script, everything shows.
+// Adds the buttons that show one group of a list, on Movies, Webtoons, Anime and K-dramas. Without this script, everything shows.
 const filter = document.querySelector("#filter");
 if (filter) {
   const list = filter.dataset.list ? document.getElementById(filter.dataset.list) : document.querySelector(".films");

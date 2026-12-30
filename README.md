@@ -13,7 +13,6 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 | Movies | `movies/index.html` | Films and watchlist from Letterboxd, updated every day |
 | Anime | `anime/index.html` | Anime from MyAnimeList, updated every day |
 | K-dramas | `kdramas/index.html` | K-dramas Brandon has watched, with details from TVmaze |
-| Shows | `shows/index.html` | Other TV shows Brandon has watched, with details from TVmaze |
 | Webtoons | `webtoons/index.html` | Webtoons Brandon is reading, with a status from AniList that updates every day |
 | Pokémon | `pokemon/index.html` | A binder of cards, read from `pokemon/cards.json` |
 
@@ -48,7 +47,7 @@ This needs Node.js 22.7 or later.
 node --test
 ```
 
-The tests check that every page has the same header, that every link and picture points at a file, that every card has its details, that films from Letterboxd webtoons from AniList, anime from MyAnimeList, and K-dramas and shows are handled correctly, and that no photo holds a GPS location.
+The tests check that every page has the same header, that every link and picture points at a file, that every card has its details, that films from Letterboxd webtoons from AniList, anime from MyAnimeList, and K-dramas from TVmaze are handled correctly, and that no photo holds a GPS location.
 
 ## Deploy
 
@@ -100,22 +99,22 @@ Add it to [MyAnimeList](https://myanimelist.net/animelist/librandon0706). The `A
 node scripts/update-anime.mjs
 ```
 
-### A K-drama or show
+### A K-drama
 
-Look up its ID by name for the `kdramas` or `shows` page, then add it with a status of `watching`, `finished` or `dropped`:
+Look up its [TVmaze](https://www.tvmaze.com) ID by name, then add it with a status of `watching`, `finished` or `dropped`:
 
 ```sh
-node scripts/update-watched.mjs kdramas "goblin"
-node scripts/update-watched.mjs kdramas 16150 finished
+node scripts/update-kdramas.mjs "goblin"
+node scripts/update-kdramas.mjs 16150 finished
 ```
 
 You can add a rating from 0.5 to 5 stars, or 0 for none, and then a title of your own:
 
 ```sh
-node scripts/update-watched.mjs kdramas 16150 finished 4.5 "Goblin"
+node scripts/update-kdramas.mjs 16150 finished 4.5 "Goblin"
 ```
 
-Run it again with the same ID to change the status, rating or title. To remove one, delete its `<li>`. The `Watched` workflow in `.github/workflows/watched.yml` refreshes the posters once a day.
+Run it again with the same ID to change the status, rating or title. To remove one, delete its `<li>`. The `K-dramas` workflow in `.github/workflows/kdramas.yml` refreshes the posters once a day.
 
 ### A webtoon
 
@@ -164,6 +163,6 @@ node scripts/update-monkeytype.mjs
 
 The Fidelity and Fidelity Labs logos are trademarks of FMR LLC. The WashU shield is a trademark of Washington University in St. Louis. They are here only to name Brandon's employers and college.
 
-Movie posters load from Letterboxd, webtoon covers from AniList, and anime posters from MyAnimeList. K-drama and show details and posters come from [TVmaze](https://www.tvmaze.com), under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
+Movie posters load from Letterboxd, webtoon covers from AniList, and anime posters from MyAnimeList. K-drama details and posters come from [TVmaze](https://www.tvmaze.com), under [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
 
 The Pokémon page is unofficial and not affiliated with Nintendo, Creatures, GAME FREAK or The Pokémon Company. Card pictures load from TCGdex and the [Pokémon TCG API](https://pokemontcg.io).
