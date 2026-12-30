@@ -320,6 +320,38 @@ ul {
   border-radius: 50%;
 }
 
+.place {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.longhorn {
+  display: block;
+  width: auto;
+  height: 1.55rem;
+  flex: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    .longhorn {
+      transform-origin: 50% 80%;
+    }
+
+    .place:hover .longhorn {
+      animation: longhorn-bounce 480ms var(--move);
+    }
+  }
+}
+
+@keyframes longhorn-bounce {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-0.18rem) scale(1.12, 0.9); }
+  65% { transform: translateY(0.04rem) scale(0.94, 1.08); }
+  100% { transform: translateY(0) scale(1); }
+}
+
 .blurb {
   margin-block: 1rem;
 }
