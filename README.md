@@ -7,6 +7,7 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 | Page | File | What it holds |
 | --- | --- | --- |
 | Home | `index.html` | Photo, introduction, work experience, education, projects, AI usage and typing stats |
+| About | `about/index.html` | Bio, photo strip, links, work timeline, education and world travel map |
 | Blog | `blog/index.html` | The list of posts. Each post is a folder next to it |
 | Travel | `travel/index.html` | Trips, each with notes and photos |
 | Restaurants | `restaurants/index.html` | Reviews, grouped by city |
@@ -59,6 +60,10 @@ GitHub Pages serves the root of `main`. A push to `main` publishes the site.
 ## Add content
 
 Each page has a comment that marks where new content goes.
+
+### About page
+
+Edit `about/index.html` to expand the bio, swap the three placeholder polaroids for JPEG photos (exported without GPS location), add roles to the work timeline, or mark countries on the map by adding `class="visited"` to a country's `<path>` (for example `id="country-JP"`).
 
 ### A blog post
 
