@@ -7,6 +7,7 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 | Page | File | What it holds |
 | --- | --- | --- |
 | Home | `index.html` | Photo, introduction, work experience, education, projects, AI usage and typing stats |
+| About | `about/index.html` | Bio, photo strip, links, work timeline, education and world travel map |
 | Blog | `blog/index.html` | The list of posts. Each post is a folder next to it |
 | Travel | `travel/index.html` | Trips, each with notes and photos |
 | Restaurants | `restaurants/index.html` | Reviews, grouped by city |
@@ -60,6 +61,10 @@ GitHub Pages serves the root of `main`. A push to `main` publishes the site.
 
 Each page has a comment that marks where new content goes.
 
+### About page
+
+Edit `about/index.html` to expand the bio, swap the three placeholder polaroids for JPEG photos (exported without GPS location), add roles to the work timeline, or mark countries on the map by adding `class="visited"` to a country's `<path>` (for example `id="country-JP"`).
+
 ### A blog post
 
 1. Copy the `blog/sample-post` folder and rename it. The folder name becomes the address, such as `/blog/my-post/`.
@@ -92,7 +97,7 @@ Export your library from [Goodreads](https://www.goodreads.com/review/import) (*
 node scripts/update-books.mjs path/to/goodreads_library_export.csv
 ```
 
-This updates `books/index.html` with your Reading, Read, and Want to read shelves, deduplicating multiple editions and fetching book covers from Open Library and Apple Books.
+This updates `books/index.html` with your Reading, Read, and Want to read shelves, deduplicating multiple editions and fetching book covers from Goodreads, Apple Books, and Open Library. Run it with no arguments to refresh missing or Open Library covers already on `books/index.html`.
 
 ### A movie
 

@@ -1319,6 +1319,265 @@ main[data-enhanced] .movies-panel > .films {
   outline-color: #fff;
 }
 
+/* About */
+
+.about-bio p {
+  margin-top: 1rem;
+  text-wrap: pretty;
+}
+
+.polaroids {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 2rem;
+}
+
+.polaroid {
+  padding: 0.55rem 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: light-dark(var(--bg), color-mix(in srgb, var(--text) 6%, var(--bg)));
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--text) 18%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--text) 10%, transparent);
+  transition: transform 0.28s var(--move), box-shadow 0.28s var(--move);
+}
+
+.polaroid:nth-child(1) {
+  transform: rotate(-2.5deg);
+}
+
+.polaroid:nth-child(2) {
+  transform: rotate(1.25deg);
+}
+
+.polaroid:nth-child(3) {
+  transform: rotate(-1.5deg);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .polaroid:hover {
+    z-index: 1;
+    transform: rotate(0deg) scale(1.04);
+    box-shadow: 0 16px 32px -12px color-mix(in srgb, var(--text) 24%, transparent),
+      0 4px 10px -2px color-mix(in srgb, var(--text) 12%, transparent);
+  }
+}
+
+.polaroid-frame {
+  overflow: hidden;
+  border-radius: 0.3rem;
+  background: var(--panel);
+  aspect-ratio: 1;
+}
+
+.polaroid-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid figcaption {
+  margin-top: 0.6rem;
+  color: var(--quiet);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (max-width: 34rem) {
+  .polaroids {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .polaroid:nth-child(3) {
+    grid-column: 1 / -1;
+    max-width: 55%;
+    justify-self: center;
+  }
+}
+
+.online-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.online-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--bg);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+@media (hover: hover) {
+  .online-links a:hover {
+    border-color: color-mix(in srgb, var(--text) 24%, var(--bg));
+    background: var(--panel);
+  }
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  align-items: center;
+  gap: 0.9rem;
+  padding-top: 1.25rem;
+}
+
+.timeline img {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.65rem;
+}
+
+.timeline-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+}
+
+.timeline-role {
+  font-weight: 600;
+}
+
+.timeline-org {
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+.timeline-org a {
+  text-decoration-color: transparent;
+}
+
+.timeline-org a:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+.timeline-dates {
+  color: var(--quiet);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.timeline-dates strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.travel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.travel-head p {
+  max-width: 23rem;
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--quiet);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.legend-dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text) 48%, var(--bg));
+}
+
+.legend-dot.home {
+  background: var(--text);
+}
+
+.legend-dot.home::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--text);
+  animation: map-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes map-ping {
+  75%, 100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.world-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+}
+
+.world-map path {
+  fill: color-mix(in srgb, var(--text) 10%, var(--bg));
+  stroke: var(--bg);
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.16s ease;
+}
+
+.world-map path.visited {
+  fill: color-mix(in srgb, var(--text) 48%, var(--bg));
+}
+
+.world-map path.home {
+  fill: var(--text);
+}
+
+@media (hover: hover) {
+  .world-map path:hover {
+    fill: color-mix(in srgb, var(--text) 24%, var(--bg));
+  }
+
+  .world-map path.visited:hover {
+    fill: color-mix(in srgb, var(--text) 68%, var(--bg));
+  }
+
+  .world-map path.home:hover {
+    fill: color-mix(in srgb, var(--text) 82%, var(--bg));
+  }
+}
+
 /* Subtle footer on the home page */
 
 .site-foot {
@@ -1334,6 +1593,9 @@ main[data-enhanced] .movies-panel > .films {
   .menu summary svg,
   .photo img,
   .pill,
+  .polaroid,
+  .online-links a,
+  .world-map path,
   .mt-tabs::before,
   .mt-tabs button,
   .mt-pick,
@@ -1342,8 +1604,13 @@ main[data-enhanced] .movies-panel > .films {
     transition: none;
   }
 
-  .menu[open] > div {
+  .menu[open] > div,
+  .legend-dot.home::after {
     animation: none;
+  }
+
+  .legend-dot.home::after {
+    display: none;
   }
 
   .mt-pick:active {
