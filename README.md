@@ -6,8 +6,10 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 
 | Page | File | What it holds |
 | --- | --- | --- |
-| Home | `index.html` | Photo, introduction, work experience, education, projects, AI usage and typing stats |
-| About | `about/index.html` | Bio, photo strip, links, work timeline, education and world travel map |
+| Home | `index.html` | Photo, introduction, work, education, projects and the latest cover from a few hobbies |
+| Hobbies | `hobbies/index.html` | A count and a few covers for each hobby |
+| Stats | `stats/index.html` | AI usage and typing stats |
+| About | `about/index.html` | Sends the old address to Home |
 | Blog | `blog/index.html` | The list of posts. Each post is a folder next to it |
 | Travel | `travel/index.html` | Trips, each with notes and photos |
 | Restaurants | `restaurants/index.html` | Reviews, grouped by city |
@@ -19,12 +21,14 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 | Webtoons | `webtoons/index.html` | Webtoons Brandon is reading, with a status from AniList that updates every day |
 | Pokémon | `pokemon/index.html` | A binder of cards, read from `pokemon/cards.json` |
 
+Blog, Travel and Restaurants hold only sample content, so nothing links to them yet. When one has a real entry, remove its samples and link to it: Blog in the header of every page, Travel and Restaurants in `hobbies/index.html`, below the list that the script fills.
+
 Shared files:
 
 | File | Purpose |
 | --- | --- |
 | `style.css` | Styles for every page, with the light and dark colors at the top |
-| `site.js` | The light and dark button, Hobbies menu in the header, and GoatCounter tracking |
+| `site.js` | The light and dark button, and GoatCounter tracking |
 | `home.js`, `typing.js` | The sentence on the home page that types itself |
 | `visitors.js` | Loads the unique visitor count from GoatCounter into the home page footer |
 | `monkeytype.js` | Mode tabs, personal best details, pace preview and live refresh for the Monkeytype widget |
@@ -53,15 +57,15 @@ node --test
 
 The tests check that every page has the same header, that every link and picture points at a file, that every card has its details, that films from Letterboxd webtoons from AniList, anime from MyAnimeList, and K-dramas from TVmaze are handled correctly, and that no photo holds a GPS location.
 
-## Change the styles
+## Change the styles or scripts
 
-After you change a `.css` file, run this and commit the pages it updates:
+After you change a `.css` or `.js` file, run this and commit the pages it updates:
 
 ```sh
 node scripts/stamp-styles.mjs
 ```
 
-It puts a hash of the stylesheet in every link to it (`/style.css?v=…`). GitHub Pages lets browsers keep a file for 10 minutes, so without a new address a visitor can get a new page with the old styles. `node --test` fails if you forget.
+It puts a hash of the file in every link to it (`/style.css?v=…`). GitHub Pages lets browsers keep a file for 10 minutes, so without a new address a visitor can get a new page with old styles or scripts. `node --test` fails if you forget.
 
 ## Deploy
 
@@ -71,9 +75,15 @@ GitHub Pages serves the root of `main`. A push to `main` publishes the site.
 
 Each page has a comment that marks where new content goes.
 
-### About page
+### Hobby covers
 
-Edit `about/index.html` to expand the bio, swap the three placeholder polaroids for JPEG photos (exported without GPS location), add roles to the work timeline, or mark countries on the map by adding `class="visited"` to a country's `<path>` (for example `id="country-JP"`).
+The covers on Home and Hobbies come from the pages of each hobby. After you change one of those lists, run this and commit the pages it updates:
+
+```sh
+node scripts/update-covers.mjs
+```
+
+The daily workflows run it for you. `node --test` fails if you forget.
 
 ### A blog post
 
@@ -191,7 +201,7 @@ You can also edit `pokemon/cards.json` by hand:
 
 ## Update the typing stats
 
-The `Monkeytype` workflow in `.github/workflows/monkeytype.yml` refreshes the typing widget and `#status` best speed in `index.html` from [Monkeytype](https://monkeytype.com/profile/li-brandon) once a day. To update sooner, run the workflow from the Actions tab, or run this and push the change:
+The `Monkeytype` workflow in `.github/workflows/monkeytype.yml` refreshes the typing widget in `stats/index.html` and the best speed in `index.html` from [Monkeytype](https://monkeytype.com/profile/li-brandon) once a day. To update sooner, run the workflow from the Actions tab, or run this and push the change:
 
 ```sh
 node scripts/update-monkeytype.mjs
@@ -199,7 +209,7 @@ node scripts/update-monkeytype.mjs
 
 ## Update the AI usage
 
-The `Tokscale` workflow in `.github/workflows/tokscale.yml` refreshes the AI usage widget in `index.html` from [Tokscale](https://tokscale.ai/u/li-brandon) once a day. Tokscale only knows what you have submitted to it, so the widget's "Updated" date is the date of your last submission. To update sooner, run the workflow from the Actions tab, or run this and push the change:
+The `Tokscale` workflow in `.github/workflows/tokscale.yml` refreshes the AI usage widget in `stats/index.html` from [Tokscale](https://tokscale.ai/u/li-brandon) once a day. Tokscale only knows what you have submitted to it, so the widget's "Updated" date is the date of your last submission. To update sooner, run the workflow from the Actions tab, or run this and push the change:
 
 ```sh
 node scripts/update-tokscale.mjs

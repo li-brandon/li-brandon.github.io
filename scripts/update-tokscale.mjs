@@ -1,4 +1,4 @@
-// Fills the AI usage widget in index.html from Tokscale's public API.
+// Fills the AI usage widget in stats/index.html from Tokscale's public API.
 //
 //   node scripts/update-tokscale.mjs
 //
@@ -9,7 +9,7 @@ import { pathToFileURL } from "node:url";
 
 const USER = "li-brandon";
 const API = `https://tokscale.ai/api/users/${USER}`;
-const PAGE = new URL("../index.html", import.meta.url);
+const PAGE = new URL("../stats/index.html", import.meta.url);
 const WIDGET = /(<section aria-labelledby="ai-usage">\n *<h2 id="ai-usage">AI usage<\/h2>\n *<!--[\s\S]*?-->\n)[\s\S]*?(\n *<\/section>)/;
 
 const DAY = 86_400_000;
@@ -111,7 +111,7 @@ function renderMap({ days, activeDays }) {
   ];
 }
 
-/** The AI usage widget markup for index.html. */
+/** The AI usage widget markup for stats/index.html. */
 export function renderWidget(summary) {
   return [
     '    <div class="tokscale">',
@@ -140,7 +140,7 @@ export function renderWidget(summary) {
   ].join("\n");
 }
 
-/** Updates index.html with the latest Tokscale usage. */
+/** Updates stats/index.html with the latest Tokscale usage. */
 export function update(html, payload) {
   if (!WIDGET.test(html)) throw new Error("The page has no AI usage section");
   const widget = renderWidget(summarize(payload));
@@ -153,5 +153,5 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const html = await readFile(PAGE, "utf8");
   const next = update(html, await response.json());
   if (next !== html) await writeFile(PAGE, next);
-  console.log(next === html ? "Nothing changed." : "Updated index.html.");
+  console.log(next === html ? "Nothing changed." : "Updated stats/index.html.");
 }

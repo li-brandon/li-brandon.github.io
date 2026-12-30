@@ -33,41 +33,5 @@
         // The choice lasts for this page only.
       }
     });
-
-    const menu = document.querySelector(".site .menu");
-    if (!menu) return;
-    const summary = menu.querySelector("summary");
-    const items = [...menu.querySelectorAll("a")];
-
-    document.addEventListener("pointerdown", (event) => {
-      if (menu.open && !menu.contains(event.target)) menu.open = false;
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || !menu.open) return;
-      const hadFocus = menu.contains(document.activeElement);
-      menu.open = false;
-      if (hadFocus) summary.focus();
-    });
-
-    menu.addEventListener("focusout", (event) => {
-      if (menu.open && event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
-    });
-
-    menu.addEventListener("keydown", (event) => {
-      if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
-      if (event.target === summary && event.key === "ArrowDown") {
-        event.preventDefault();
-        menu.open = true;
-        items[0]?.focus();
-        return;
-      }
-      const index = items.indexOf(event.target);
-      if (index === -1) return;
-      event.preventDefault();
-      if (event.key === "Home") items[0]?.focus();
-      else if (event.key === "End") items.at(-1)?.focus();
-      else items[(index + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length]?.focus();
-    });
   });
 }

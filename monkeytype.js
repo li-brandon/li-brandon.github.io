@@ -369,15 +369,6 @@ function applyLiveSummary(widget, summary, onUpdated) {
   const items = footerItems(summary);
   if (totalsEl && items.length) totalsEl.textContent = items.join(" · ");
 
-  // Keep the home page typing race in sync when a newer 15s PB arrives.
-  const status = document.getElementById("status");
-  if (status && Number(status.dataset.best) !== summary.heroBest) {
-    const previous = status.dataset.best;
-    status.dataset.best = String(summary.heroBest);
-    if (previous && status.textContent === `I type up to ${previous} words per minute.`) {
-      status.textContent = `I type up to ${summary.heroBest} words per minute.`;
-    }
-  }
   onUpdated();
 }
 

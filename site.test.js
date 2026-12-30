@@ -39,10 +39,11 @@ test("every link and picture on the site points at a file", () => {
   }
 });
 
-test("every page asks for the current stylesheets", () => {
+test("every page asks for the current stylesheets and scripts", () => {
   for (const { path, html } of pages) {
     assert.match(html, /href="\/style\.css\?v=\w{8}"/, `${path} has no hash on /style.css. Run: node scripts/stamp-styles.mjs`);
-    assert.ok(html === stamp(html), `${path} links to an old stylesheet. Run: node scripts/stamp-styles.mjs`);
+    assert.doesNotMatch(html, /<script[^>]*src="\/[^"?]*"/, `${path} has a script with no hash. Run: node scripts/stamp-styles.mjs`);
+    assert.ok(html === stamp(html), `${path} links to an old stylesheet or script. Run: node scripts/stamp-styles.mjs`);
   }
 });
 

@@ -1,15 +1,16 @@
-// Puts a hash of each stylesheet in the links to it, so a browser never shows a new page with an old, cached stylesheet.
+// Puts a hash of each stylesheet and script in the links to it, so a browser never pairs a new page with an old, cached file.
+// shortcut: files that a script imports (typing.js) get no hash, so rename one if a change to it breaks the old script.
 //
-//   node scripts/stamp-styles.mjs     run after changing a .css file
+//   node scripts/stamp-styles.mjs     run after changing a .css or .js file
 import { createHash } from "node:crypto";
 import { globSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = new URL("../", import.meta.url);
 
-/** The page with every stylesheet link carrying the hash of the file as it is now. */
+/** The page with every stylesheet and script link carrying the hash of the file as it is now. */
 export function stamp(html) {
-  return html.replace(/(<link rel="stylesheet" href="\/)([^"?]+\.css)(?:\?[^"]*)?"/g, (_, start, path) => {
+  return html.replace(/(<(?:link rel="stylesheet" href|script(?: type="module")? src)="\/)([^"?]+\.(?:css|js))(?:\?[^"]*)?"/g, (_, start, path) => {
     const hash = createHash("sha256").update(readFileSync(new URL(path, ROOT))).digest("hex").slice(0, 8);
     return `${start}${path}?v=${hash}"`;
   });
