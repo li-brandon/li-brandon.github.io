@@ -4,7 +4,7 @@ import { shader, summarize, update } from "./update-tokscale.mjs";
 
 const day = (date, client, tokens) => ({ date, totals: { tokens }, clients: [{ client, models: { a: { tokens } } }] });
 const payload = () => ({
-  user: { username: "li-brandon" },
+  user: { username: "li-brandon", avatarUrl: "https://avatars.githubusercontent.com/u/15006335?v=4" },
   stats: { totalTokens: 5_958_668_684, sessionCount: 17778 },
   dateRange: { end: "2026-12-29" },
   updatedAt: "2026-12-30T02:51:08.777Z",
@@ -39,6 +39,7 @@ test("summarize covers 53 weeks, starting on a Sunday and ending on the last day
 
 test("update renders the widget and is idempotent", () => {
   const first = update(page, payload());
+  assert.ok(first.includes('src="https://avatars.githubusercontent.com/u/15006335?v=4"'));
   assert.ok(first.includes('<strong class="mt-wpm">5.96B</strong>'));
   assert.ok(first.includes("<title>Dec 17, 2026: 515M tokens</title>"));
   assert.ok(first.includes("17,778 sessions · 2 active days in the past year"));
@@ -48,8 +49,12 @@ test("update renders the widget and is idempotent", () => {
 
 test("nothing from the API can inject markup, and broken payloads are refused", () => {
   const bad = payload();
+  bad.user.avatarUrl = 'javascript:alert("xss")';
   bad.contributions.push(day("2026-12-28", "<script>alert(1)</script>", 1e12));
-  assert.ok(!update(page, bad).includes("<script"));
+  const sanitized = update(page, bad);
+  assert.ok(!sanitized.includes("<script"));
+  assert.ok(!sanitized.includes("javascript:"));
+  assert.ok(sanitized.includes('<img class="mt-avatar" src="/images/tokscale.png"'));
   assert.throws(() => update(page, { ...payload(), user: { username: "someone" } }), /different user/);
   assert.throws(() => update(page, { ...payload(), contributions: [] }), /no usage/);
   assert.throws(() => update(page, { ...payload(), dateRange: {} }), /bad date/);

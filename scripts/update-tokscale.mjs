@@ -32,6 +32,14 @@ const TOOLS = {
 
 const escape = (text) =>
   String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const avatarUrl = (url) => {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" ? parsed.href : "/images/tokscale.png";
+  } catch {
+    return "/images/tokscale.png";
+  }
+};
 const compact = (n) => new Intl.NumberFormat("en-US", { notation: "compact", maximumSignificantDigits: 3 }).format(n);
 const whole = (n) => n.toLocaleString("en-US");
 const formatDate = (time, options) => new Date(time).toLocaleDateString("en-US", { timeZone: "UTC", ...options });
@@ -64,6 +72,7 @@ export function summarize({ user, stats, dateRange, updatedAt, contributions }) 
   }
 
   return {
+    avatar: avatarUrl(user.avatarUrl),
     total: stats.totalTokens,
     sessions: stats.sessionCount,
     updated,
@@ -108,7 +117,7 @@ export function renderWidget(summary) {
     '    <div class="tokscale">',
     '      <div class="mt-head">',
     `        <a class="mt-profile" href="https://tokscale.ai/u/${USER}">`,
-    '          <img class="mt-avatar" src="/images/brandon-li.jpg" width="36" height="36" alt="">',
+    `          <img class="mt-avatar" src="${escape(summary.avatar)}" width="36" height="36" alt="">`,
     "          <span>",
     `            <strong>${USER}</strong>`,
     '            <span class="quiet mt-sub"><img class="mt-badge" src="/images/tokscale.png" width="14" height="14" alt=""> Tokscale</span>',
