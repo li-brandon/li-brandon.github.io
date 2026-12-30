@@ -6,7 +6,7 @@ Brandon Li's personal site. It is plain HTML, CSS and JavaScript, with no build 
 
 | Page | File | What it holds |
 | --- | --- | --- |
-| Home | `index.html` | Photo, introduction, work experience, education and projects |
+| Home | `index.html` | Photo, introduction, work experience, education, projects, AI usage and typing stats |
 | Blog | `blog/index.html` | The list of posts. Each post is a folder next to it |
 | Travel | `travel/index.html` | Trips, each with notes and photos |
 | Restaurants | `restaurants/index.html` | Reviews, grouped by city |
@@ -180,6 +180,14 @@ The `Monkeytype` workflow in `.github/workflows/monkeytype.yml` refreshes the ty
 
 ```sh
 node scripts/update-monkeytype.mjs
+```
+
+## Update the AI usage
+
+The `Tokscale` workflow in `.github/workflows/tokscale.yml` refreshes the AI usage widget in `index.html` from [Tokscale](https://tokscale.ai/u/li-brandon) once a day. Tokscale only knows what you have submitted to it, so the widget's "Updated" date is the date of your last submission. To update sooner, run the workflow from the Actions tab, or run this and push the change:
+
+```sh
+node scripts/update-tokscale.mjs
 ```
 
 ## Credits

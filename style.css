@@ -447,9 +447,10 @@ ul {
   margin-top: 0.25rem;
 }
 
-/* Monkeytype widget */
+/* Monkeytype widget. The Tokscale widget shares its panel, .mt-head and .mt-foot. */
 
-.monkeytype {
+.monkeytype,
+.tokscale {
   margin-top: 1.5rem;
   padding: 1.15rem 1.25rem;
   border: 1px solid var(--line);
@@ -792,12 +793,99 @@ ul {
 }
 
 @media (max-width: 34rem) {
-  .monkeytype {
+  .monkeytype,
+  .tokscale {
     padding: 1rem;
   }
 
   .mt-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tokscale widget */
+
+.ts-total .quiet {
+  font-size: 0.8125rem;
+}
+
+.ts-map {
+  display: flex;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.ts-map svg {
+  display: block;
+  flex: none;
+  width: 100%;
+}
+
+.ts-map text {
+  fill: var(--quiet);
+  font-size: 11px;
+}
+
+.ts-map rect {
+  fill: color-mix(in srgb, var(--text) var(--shade), var(--bg));
+}
+
+.ts-map .l0 {
+  --shade: 9%;
+}
+
+.ts-map .l1 {
+  --shade: 24%;
+}
+
+.ts-map .l2 {
+  --shade: 42%;
+}
+
+.ts-map .l3 {
+  --shade: 65%;
+}
+
+.ts-map .l4 {
+  --shade: 100%;
+}
+
+.ts-tools {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.1rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-tools li {
+  display: grid;
+  grid-template-columns: 6rem 1fr 3.25rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ts-tools .mt-bar {
+  height: 4px;
+  margin: 0;
+}
+
+.ts-tools .mt-bar::after {
+  background: var(--text);
+}
+
+.ts-tools li > :last-child {
+  text-align: right;
+}
+
+@media (max-width: 34rem) {
+  /* Shows the newest 27 of 53 weeks: 581 / 295 units. */
+  .ts-map svg {
+    width: 196.95%;
+  }
+
+  .ts-map .ts-cut {
+    display: none;
   }
 }
 
